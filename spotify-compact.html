@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>Notion Compact Spotify Player</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,37 +17,50 @@
       -webkit-user-select: none;
     }
 
-    /* DEFAULT RESPONSIVE THEME (No shadow, border only) */
-    :root {
-      /* Light Mode Default: Dark Card, White Text */
-      --bg-card: #282828;
-      --bg-bottom: #202020;
-      --text-main: #ffffff;
-      --text-sub: rgba(255, 255, 255, 0.65);
-      --border-color: rgba(0, 0, 0, 0.16);
-      --divider: rgba(255, 255, 255, 0.08);
-      --track-hover: rgba(255, 255, 255, 0.08);
-      --badge-bg: rgba(0, 0, 0, 0.45);
+    /* DEFAULT RESPONSIVE THEME: monochrome (No shadow, border only) */
+    :root,
+    :root[data-theme="monochrome"] {
+      /* Light Mode Default: #333333 Card, #F5F5F5 Text */
+      --bg-card: #333333;
+      --bg-bottom: #2B2B2B;
+      --text-main: #F5F5F5;
+      --text-sub: rgba(245, 245, 245, 0.65);
+      --border-color: rgba(51, 51, 51, 0.2);
+      --divider: rgba(245, 245, 245, 0.08);
+      --track-hover: rgba(245, 245, 245, 0.08);
+      --badge-bg: rgba(0, 0, 0, 0.35);
       --card-radius: 14px;
     }
 
     @media (prefers-color-scheme: dark) {
-      :root {
-        /* Dark Mode Default: White Card, Black Text */
-        --bg-card: #ffffff;
-        --bg-bottom: #f6f6f6;
-        --text-main: #121212;
-        --text-sub: rgba(18, 18, 18, 0.6);
-        --border-color: rgba(255, 255, 255, 0.22);
-        --divider: rgba(0, 0, 0, 0.07);
-        --track-hover: rgba(0, 0, 0, 0.05);
-        --badge-bg: rgba(0, 0, 0, 0.08);
+      :root:not([data-theme="warm-taupe"]) {
+        /* Dark Mode Default: #333333 Card, #F5F5F5 Text */
+        --bg-card: #333333;
+        --bg-bottom: #2B2B2B;
+        --text-main: #F5F5F5;
+        --text-sub: rgba(245, 245, 245, 0.65);
+        --border-color: #4A4A4A;
+        --divider: rgba(245, 245, 245, 0.08);
+        --track-hover: rgba(245, 245, 245, 0.08);
+        --badge-bg: rgba(0, 0, 0, 0.35);
       }
+    }
+
+    :root[data-theme="warm-taupe"] {
+      --bg-card: #F7F5F2;
+      --bg-bottom: #FFFFFF;
+      --text-main: #766B60;
+      --text-sub: #8E847A;
+      --border-color: #E5E0D8;
+      --divider: #E5E0D8;
+      --track-hover: rgba(118, 107, 96, 0.07);
+      --badge-bg: rgba(118, 107, 96, 0.12);
     }
 
     html, body {
       width: 100%;
       height: 100%;
+      color-scheme: light dark;
       background: transparent !important;
       display: flex;
       align-items: center;
@@ -542,6 +556,15 @@
   <script>
     const STORAGE_KEY = 'notion_spotify_compact_v1';
     const urlParams = new URLSearchParams(window.location.search);
+    const THEME_PRESETS = {
+      'monochrome': { bg: '#333333', text: '#F5F5F5' },
+      'warm-taupe': { bg: '#F7F5F2', text: '#766B60' }
+    };
+
+    function getActiveThemeName() {
+      const param = (urlParams.get('theme') || '').trim().toLowerCase();
+      return param === 'warm-taupe' ? 'warm-taupe' : 'monochrome';
+    }
 
     const DEFAULTS = {
       spotifyUrl: 'https://open.spotify.com',
@@ -576,6 +599,10 @@
     }
 
     function applyConfig(cfg) {
+      const themeName = getActiveThemeName();
+      const root = document.documentElement;
+      root.dataset.theme = themeName;
+
       document.getElementById('playlistTitle').textContent = cfg.title || DEFAULTS.title;
       document.getElementById('playlistAuthor').textContent = cfg.author || DEFAULTS.author;
       document.getElementById('spotifyLink').href = cfg.spotifyUrl || DEFAULTS.spotifyUrl;
@@ -586,7 +613,6 @@
         if (cfg.spotifyUrl) window.open(cfg.spotifyUrl, '_blank');
       };
 
-      const root = document.documentElement;
       if (cfg.bg && cfg.text) {
         root.style.setProperty('--bg-card', cfg.bg);
         root.style.setProperty('--bg-bottom', cfg.bg);
@@ -659,12 +685,13 @@
     // Modal Events
     const modal = document.getElementById('settingsModal');
     function openSettings() {
+      const preset = THEME_PRESETS[getActiveThemeName()];
       document.getElementById('inputSpotifyUrl').value = config.spotifyUrl || '';
       document.getElementById('inputTitle').value = config.title || '';
       document.getElementById('inputAuthor').value = config.author || '';
       document.getElementById('inputCoverUrl').value = config.cover || '';
-      const bg = config.bg || '#282828';
-      const text = config.text || '#ffffff';
+      const bg = config.bg || preset.bg;
+      const text = config.text || preset.text;
       document.getElementById('pickerBg').value = bg;
       document.getElementById('hexBg').value = bg;
       document.getElementById('pickerText').value = text;
@@ -677,13 +704,14 @@
     document.getElementById('closeSettingsBtn').addEventListener('click', () => modal.classList.remove('active'));
 
     document.getElementById('saveBtn').addEventListener('click', () => {
+      const preset = THEME_PRESETS[getActiveThemeName()];
       config = {
         spotifyUrl: document.getElementById('inputSpotifyUrl').value.trim() || DEFAULTS.spotifyUrl,
         title: document.getElementById('inputTitle').value.trim() || DEFAULTS.title,
         author: document.getElementById('inputAuthor').value.trim() || DEFAULTS.author,
         cover: document.getElementById('inputCoverUrl').value.trim() || DEFAULTS.cover,
-        bg: normalizeHex(document.getElementById('hexBg').value) || '#282828',
-        text: normalizeHex(document.getElementById('hexText').value) || '#ffffff'
+        bg: normalizeHex(document.getElementById('hexBg').value) || preset.bg,
+        text: normalizeHex(document.getElementById('hexText').value) || preset.text
       };
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); } catch (e) {}
       applyConfig(config);
@@ -703,9 +731,12 @@
     }
 
     document.getElementById('copyUrlBtn').addEventListener('click', () => {
+      const themeName = getActiveThemeName();
+      const preset = THEME_PRESETS[themeName];
       const params = new URLSearchParams();
-      const bg = (normalizeHex(document.getElementById('hexBg').value) || '#282828').replace('#', '');
-      const text = (normalizeHex(document.getElementById('hexText').value) || '#ffffff').replace('#', '');
+      params.set('theme', themeName);
+      const bg = (normalizeHex(document.getElementById('hexBg').value) || preset.bg).replace('#', '');
+      const text = (normalizeHex(document.getElementById('hexText').value) || preset.text).replace('#', '');
       params.set('bg', bg);
       params.set('text', text);
 

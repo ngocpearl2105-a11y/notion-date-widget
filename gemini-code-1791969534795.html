@@ -3,18 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>Notion Date Widget</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <style>
+    :root,
+    :root[data-theme="monochrome"] {
+      --card-bg: #FFFFFF;
+      --text-color: #2E2E2E;
+      --subtext-color: rgba(46, 46, 46, 0.65);
+      --border-color: #E5E5E5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="warm-taupe"]) {
+        --card-bg: #191919;
+        --text-color: #EFEFEF;
+        --subtext-color: rgba(239, 239, 239, 0.65);
+        --border-color: #3A3A3A;
+      }
+    }
+
+    :root[data-theme="warm-taupe"] {
+      --card-bg: #F7F5F2;
+      --text-color: #766B60;
+      --subtext-color: #8E847A;
+      --border-color: #E5E0D8;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-    body {
-      background: transparent;
+    html, body {
+      color-scheme: light dark;
+      background: transparent !important;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -24,8 +50,9 @@
     .date-card {
       width: 110px;
       height: 125px;
-      border: 1.5px solid #222222;
-      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      background-color: var(--card-bg);
+      box-shadow: none !important;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -38,7 +65,7 @@
       font-size: 8.5px;
       letter-spacing: 2.5px;
       font-weight: 500;
-      color: #7b2929;
+      color: var(--subtext-color);
       text-transform: uppercase;
     }
     .day-number {
@@ -46,14 +73,14 @@
       font-size: 50px;
       line-height: 0.95;
       font-weight: 500;
-      color: #7b2929;
+      color: var(--text-color);
     }
     .month-year {
       font-family: 'Inter', sans-serif;
       font-size: 8px;
       letter-spacing: 2px;
       font-weight: 600;
-      color: #7b2929;
+      color: var(--subtext-color);
       text-transform: uppercase;
     }
   </style>
@@ -66,6 +93,10 @@
   </div>
 
   <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const themeParam = (urlParams.get('theme') || '').trim().toLowerCase();
+    document.documentElement.dataset.theme = themeParam === 'warm-taupe' ? 'warm-taupe' : 'monochrome';
+
     const now = new Date();
     
     // Day of week

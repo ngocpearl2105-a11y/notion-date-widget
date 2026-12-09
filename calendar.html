@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>Notion Aesthetic Calendar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,37 +17,48 @@
       -webkit-user-select: none;
     }
 
-    /* DEFAULT RESPONSIVE THEME (No shadow, clean border) */
-    :root {
-      /* Light Mode Default: Dark Card, White Text */
-      --bg-card: #121212;
-      --text-main: #ffffff;
-      --text-muted: rgba(255, 255, 255, 0.28);
-      --text-weekday: rgba(255, 255, 255, 0.75);
-      --pill-bg: rgba(255, 255, 255, 0.1);
-      --today-bg: rgba(255, 255, 255, 0.18);
-      --today-text: #ffffff;
-      --border-color: rgba(0, 0, 0, 0.16);
+    /* DEFAULT RESPONSIVE THEME: monochrome (No shadow, clean border) */
+    :root,
+    :root[data-theme="monochrome"] {
+      --bg-card: #F5F5F5;
+      --text-main: #333333;
+      --text-muted: rgba(51, 51, 51, 0.28);
+      --text-weekday: rgba(51, 51, 51, 0.7);
+      --pill-bg: #EBEBEB;
+      --today-bg: #333333;
+      --today-text: #F5F5F5;
+      --border-color: #E5E5E5;
       --card-radius: 18px;
     }
 
     @media (prefers-color-scheme: dark) {
-      :root {
-        /* Dark Mode Default: White Card, Black Text */
-        --bg-card: #ffffff;
-        --text-main: #1d1d1f;
-        --text-muted: rgba(29, 29, 31, 0.25);
-        --text-weekday: rgba(29, 29, 31, 0.7);
-        --pill-bg: #f0ede9;
-        --today-bg: #ebe7e2;
-        --today-text: #111111;
-        --border-color: rgba(255, 255, 255, 0.22);
+      :root:not([data-theme="warm-taupe"]) {
+        --bg-card: #333333;
+        --text-main: #F5F5F5;
+        --text-muted: rgba(245, 245, 245, 0.28);
+        --text-weekday: rgba(245, 245, 245, 0.7);
+        --pill-bg: #262626;
+        --today-bg: #F5F5F5;
+        --today-text: #333333;
+        --border-color: #4A4A4A;
       }
+    }
+
+    :root[data-theme="warm-taupe"] {
+      --bg-card: #FFFFFF;
+      --text-main: #766B60;
+      --text-muted: rgba(118, 107, 96, 0.35);
+      --text-weekday: #8E847A;
+      --pill-bg: #F7F5F2;
+      --today-bg: #766B60;
+      --today-text: #FFFFFF;
+      --border-color: #E5E0D8;
     }
 
     html, body {
       width: 100%;
       height: 100%;
+      color-scheme: light dark;
       background: transparent !important;
       display: flex;
       align-items: center;
@@ -81,13 +93,13 @@
       transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
 
-    /* Settings Gear Button (Hover) */
+    /* Settings Gear Button (Subtle resting visibility, full on hover) */
     .settings-btn {
       position: absolute;
-      top: 8px;
+      bottom: 8px;
       right: 8px;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       background: var(--pill-bg);
       border-radius: 50%;
       border: 1px solid var(--border-color);
@@ -97,11 +109,11 @@
       justify-content: center;
       cursor: pointer;
       z-index: 10;
-      opacity: 0;
+      opacity: 0.45;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
     .calendar-card:hover .settings-btn { opacity: 1; }
-    .settings-btn:hover { transform: scale(1.1); }
+    .settings-btn:hover { opacity: 1; transform: scale(1.1); }
 
     /* Header Pill (< August 2026 >) */
     .month-header {
@@ -350,6 +362,15 @@
   <script>
     const STORAGE_KEY = 'notion_calendar_widget_v1';
     const urlParams = new URLSearchParams(window.location.search);
+    const THEME_PRESETS = {
+      'monochrome': { bg: '#F5F5F5', text: '#333333', accent: '#EBEBEB', border: '#E5E5E5' },
+      'warm-taupe': { bg: '#FFFFFF', text: '#766B60', accent: '#F7F5F2', border: '#E5E0D8' }
+    };
+
+    function getActiveThemeName() {
+      const param = (urlParams.get('theme') || '').trim().toLowerCase();
+      return param === 'warm-taupe' ? 'warm-taupe' : 'monochrome';
+    }
 
     function normalizeHex(val) {
       if (!val) return null;
@@ -359,6 +380,11 @@
     }
 
     function loadTheme() {
+      const themeName = getActiveThemeName();
+      const root = document.documentElement;
+      root.dataset.theme = themeName;
+      const preset = THEME_PRESETS[themeName];
+
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) {}
 
@@ -368,13 +394,12 @@
       const urlBorder = normalizeHex(urlParams.get('border'));
 
       const active = saved || ((urlBg || urlText) ? {
-        bg: urlBg || '#ffffff',
-        text: urlText || '#1d1d1f',
-        accent: urlAccent || '#f0ede9',
-        border: urlBorder || '#e5e5e5'
+        bg: urlBg || preset.bg,
+        text: urlText || preset.text,
+        accent: urlAccent || preset.accent,
+        border: urlBorder || preset.border
       } : null);
 
-      const root = document.documentElement;
       if (active && active.bg && active.text) {
         root.style.setProperty('--bg-card', active.bg);
         root.style.setProperty('--text-main', active.text);
@@ -489,10 +514,11 @@
     // Settings Modal Logic
     const modal = document.getElementById('settingsModal');
     document.getElementById('openSettingsBtn').addEventListener('click', () => {
-      const bg = (currentTheme && currentTheme.bg) || '#ffffff';
-      const text = (currentTheme && currentTheme.text) || '#1d1d1f';
-      const accent = (currentTheme && currentTheme.accent) || '#f0ede9';
-      const border = (currentTheme && currentTheme.border) || '#e5e5e5';
+      const preset = THEME_PRESETS[getActiveThemeName()];
+      const bg = (currentTheme && currentTheme.bg) || preset.bg;
+      const text = (currentTheme && currentTheme.text) || preset.text;
+      const accent = (currentTheme && currentTheme.accent) || preset.accent;
+      const border = (currentTheme && currentTheme.border) || preset.border;
 
       document.getElementById('pickerBg').value = bg;
       document.getElementById('hexBg').value = bg;
@@ -508,11 +534,12 @@
     document.getElementById('closeSettingsBtn').addEventListener('click', () => modal.classList.remove('active'));
 
     document.getElementById('saveBtn').addEventListener('click', () => {
+      const preset = THEME_PRESETS[getActiveThemeName()];
       const cfg = {
-        bg: normalizeHex(document.getElementById('hexBg').value) || '#ffffff',
-        text: normalizeHex(document.getElementById('hexText').value) || '#1d1d1f',
-        accent: normalizeHex(document.getElementById('hexAccent').value) || '#f0ede9',
-        border: normalizeHex(document.getElementById('hexBorder').value) || '#e5e5e5'
+        bg: normalizeHex(document.getElementById('hexBg').value) || preset.bg,
+        text: normalizeHex(document.getElementById('hexText').value) || preset.text,
+        accent: normalizeHex(document.getElementById('hexAccent').value) || preset.accent,
+        border: normalizeHex(document.getElementById('hexBorder').value) || preset.border
       };
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
       currentTheme = loadTheme();
@@ -532,12 +559,19 @@
     }
 
     document.getElementById('copyUrlBtn').addEventListener('click', () => {
-      const bg = (normalizeHex(document.getElementById('hexBg').value) || '#ffffff').replace('#', '');
-      const text = (normalizeHex(document.getElementById('hexText').value) || '#1d1d1f').replace('#', '');
-      const accent = (normalizeHex(document.getElementById('hexAccent').value) || '#f0ede9').replace('#', '');
-      const border = (normalizeHex(document.getElementById('hexBorder').value) || '#e5e5e5').replace('#', '');
+      const preset = THEME_PRESETS[getActiveThemeName()];
+      const bg = (normalizeHex(document.getElementById('hexBg').value) || preset.bg).replace('#', '');
+      const text = (normalizeHex(document.getElementById('hexText').value) || preset.text).replace('#', '');
+      const accent = (normalizeHex(document.getElementById('hexAccent').value) || preset.accent).replace('#', '');
+      const border = (normalizeHex(document.getElementById('hexBorder').value) || preset.border).replace('#', '');
+      const params = new URLSearchParams();
+      params.set('theme', getActiveThemeName());
+      params.set('bg', bg);
+      params.set('text', text);
+      params.set('accent', accent);
+      params.set('border', border);
       const baseUrl = window.location.origin + window.location.pathname;
-      const fullUrl = `${baseUrl}?bg=${bg}&text=${text}&accent=${accent}&border=${border}`;
+      const fullUrl = `${baseUrl}?${params.toString()}`;
       copyTextFallback(fullUrl);
       const btn = document.getElementById('copyUrlBtn');
       btn.textContent = '✓ Copied URL!';

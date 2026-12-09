@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>Notion Focus Timer</title>
 
   <!-- OEMBED & PLAYER METADATA FOR NOTION / IFRAMELY -->
-  <link rel="alternate" type="application/json+oembed" href="https://ngocpearl2105-a11y.github.io/notion-date-widget/timer-oembed.json" title="Notion Focus Timer" />
+  <link rel="alternate" type="application/json+oembed" href="https://widgets.sundayrituall.com/timer-oembed.json" title="Notion Focus Timer" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Notion Focus Timer" />
   <meta name="twitter:card" content="player" />
   <meta name="twitter:title" content="Notion Focus Timer" />
-  <meta name="twitter:player" content="https://ngocpearl2105-a11y.github.io/notion-date-widget/timer.html" />
+  <meta name="twitter:player" content="https://widgets.sundayrituall.com/timer.html" />
   <meta name="twitter:player:width" content="340" />
   <meta name="twitter:player:height" content="460" />
 
@@ -27,36 +28,47 @@
       -webkit-user-select: none;
     }
 
-    /* DEFAULT RESPONSIVE THEME (No shadow, clean border) */
-    :root {
-      /* Light Mode Default: Black card, White text & accents */
-      --bg-card: #0d0d0d;
-      --text-main: #ffffff;
-      --text-sub: rgba(255, 255, 255, 0.6);
-      --border-color: rgba(0, 0, 0, 0.15);
-      --pill-bg: rgba(255, 255, 255, 0.08);
-      --pill-hover: rgba(255, 255, 255, 0.14);
-      --accent-bg: #ffffff;
-      --accent-text: #0d0d0d;
+    /* DEFAULT RESPONSIVE THEME: monochrome (No shadow, clean border) */
+    :root,
+    :root[data-theme="monochrome"] {
+      --bg-card: #F5F5F5;
+      --text-main: #333333;
+      --text-sub: rgba(51, 51, 51, 0.6);
+      --border-color: #E5E5E5;
+      --pill-bg: #EBEBEB;
+      --pill-hover: #E0E0E0;
+      --accent-bg: #333333;
+      --accent-text: #F5F5F5;
     }
 
     @media (prefers-color-scheme: dark) {
-      :root {
-        /* Dark Mode Default: White card, Black text & accents */
-        --bg-card: #ffffff;
-        --text-main: #0d0d0d;
-        --text-sub: rgba(13, 13, 13, 0.55);
-        --border-color: rgba(255, 255, 255, 0.2);
-        --pill-bg: rgba(0, 0, 0, 0.05);
-        --pill-hover: rgba(0, 0, 0, 0.1);
-        --accent-bg: #0d0d0d;
-        --accent-text: #ffffff;
+      :root:not([data-theme="warm-taupe"]) {
+        --bg-card: #333333;
+        --text-main: #F5F5F5;
+        --text-sub: rgba(245, 245, 245, 0.6);
+        --border-color: #4A4A4A;
+        --pill-bg: #262626;
+        --pill-hover: #3F3F3F;
+        --accent-bg: #F5F5F5;
+        --accent-text: #333333;
       }
+    }
+
+    :root[data-theme="warm-taupe"] {
+      --bg-card: #FFFFFF;
+      --text-main: #766B60;
+      --text-sub: #8E847A;
+      --border-color: #E5E0D8;
+      --pill-bg: #F7F5F2;
+      --pill-hover: #EFECE7;
+      --accent-bg: #766B60;
+      --accent-text: #FFFFFF;
     }
 
     html, body {
       width: 100%;
       height: 100%;
+      color-scheme: light dark;
       background: transparent !important;
       display: flex;
       align-items: center;
@@ -432,6 +444,15 @@
   <script>
     const STORAGE_KEY = 'notion_focus_timer_theme_v1';
     const urlParams = new URLSearchParams(window.location.search);
+    const THEME_PRESETS = {
+      'monochrome': { bg: '#F5F5F5', text: '#333333', accent: '#333333', border: '#E5E5E5' },
+      'warm-taupe': { bg: '#FFFFFF', text: '#766B60', accent: '#766B60', border: '#E5E0D8' }
+    };
+
+    function getActiveThemeName() {
+      const param = (urlParams.get('theme') || '').trim().toLowerCase();
+      return param === 'warm-taupe' ? 'warm-taupe' : 'monochrome';
+    }
 
     function normalizeHex(val) {
       if (!val) return null;
@@ -441,6 +462,11 @@
     }
 
     function loadTheme() {
+      const themeName = getActiveThemeName();
+      const root = document.documentElement;
+      root.dataset.theme = themeName;
+      const preset = THEME_PRESETS[themeName];
+
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) {}
 
@@ -450,13 +476,12 @@
       const urlBorder = normalizeHex(urlParams.get('border'));
 
       const active = saved || ((urlBg || urlText) ? {
-        bg: urlBg || '#0d0d0d',
-        text: urlText || '#ffffff',
-        accent: urlAccent || urlText || '#ffffff',
+        bg: urlBg || preset.bg,
+        text: urlText || preset.text,
+        accent: urlAccent || urlText || preset.accent,
         border: urlBorder
       } : null);
 
-      const root = document.documentElement;
       if (active && active.bg && active.text) {
         root.style.setProperty('--bg-card', active.bg);
         root.style.setProperty('--text-main', active.text);
@@ -497,10 +522,11 @@
 
     const modal = document.getElementById('settingsModal');
     document.getElementById('openSettingsBtn').addEventListener('click', () => {
-      const bg = (currentTheme && currentTheme.bg) || '#0d0d0d';
-      const text = (currentTheme && currentTheme.text) || '#ffffff';
-      const accent = (currentTheme && currentTheme.accent) || '#ffffff';
-      const border = (currentTheme && currentTheme.border) || '#262626';
+      const preset = THEME_PRESETS[getActiveThemeName()];
+      const bg = (currentTheme && currentTheme.bg) || preset.bg;
+      const text = (currentTheme && currentTheme.text) || preset.text;
+      const accent = (currentTheme && currentTheme.accent) || preset.accent;
+      const border = (currentTheme && currentTheme.border) || preset.border;
 
       document.getElementById('pickerBg').value = bg;
       document.getElementById('hexBg').value = bg;
@@ -516,25 +542,45 @@
     document.getElementById('closeSettingsBtn').addEventListener('click', () => modal.classList.remove('active'));
 
     document.getElementById('saveBtn').addEventListener('click', () => {
+      const preset = THEME_PRESETS[getActiveThemeName()];
       const cfg = {
-        bg: normalizeHex(document.getElementById('hexBg').value) || '#0d0d0d',
-        text: normalizeHex(document.getElementById('hexText').value) || '#ffffff',
-        accent: normalizeHex(document.getElementById('hexAccent').value) || '#ffffff',
-        border: normalizeHex(document.getElementById('hexBorder').value) || '#262626'
+        bg: normalizeHex(document.getElementById('hexBg').value) || preset.bg,
+        text: normalizeHex(document.getElementById('hexText').value) || preset.text,
+        accent: normalizeHex(document.getElementById('hexAccent').value) || preset.accent,
+        border: normalizeHex(document.getElementById('hexBorder').value) || preset.border
       };
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
       currentTheme = loadTheme();
       modal.classList.remove('active');
     });
 
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
     document.getElementById('copyUrlBtn').addEventListener('click', () => {
-      const bg = (normalizeHex(document.getElementById('hexBg').value) || '#0d0d0d').replace('#', '');
-      const text = (normalizeHex(document.getElementById('hexText').value) || '#ffffff').replace('#', '');
-      const accent = (normalizeHex(document.getElementById('hexAccent').value) || '#ffffff').replace('#', '');
-      const border = (normalizeHex(document.getElementById('hexBorder').value) || '#262626').replace('#', '');
+      const preset = THEME_PRESETS[getActiveThemeName()];
+      const bg = (normalizeHex(document.getElementById('hexBg').value) || preset.bg).replace('#', '');
+      const text = (normalizeHex(document.getElementById('hexText').value) || preset.text).replace('#', '');
+      const accent = (normalizeHex(document.getElementById('hexAccent').value) || preset.accent).replace('#', '');
+      const border = (normalizeHex(document.getElementById('hexBorder').value) || preset.border).replace('#', '');
+      const params = new URLSearchParams();
+      params.set('theme', getActiveThemeName());
+      params.set('bg', bg);
+      params.set('text', text);
+      params.set('accent', accent);
+      params.set('border', border);
       const baseUrl = window.location.origin + window.location.pathname;
-      const fullUrl = `${baseUrl}?bg=${bg}&text=${text}&accent=${accent}&border=${border}`;
-      navigator.clipboard.writeText(fullUrl);
+      const fullUrl = `${baseUrl}?${params.toString()}`;
+      copyTextFallback(fullUrl);
       const btn = document.getElementById('copyUrlBtn');
       btn.textContent = '✓ Copied URL!';
       setTimeout(() => btn.textContent = '📋 Copy Template URL', 1800);

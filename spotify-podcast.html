@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>Notion Healing Podcast Player</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,33 +17,44 @@
       -webkit-user-select: none;
     }
 
-    /* DEFAULT RESPONSIVE THEME (No shadow, border only) */
-    :root {
-      /* Light Mode Default: Dark Charcoal Card, White Text */
+    /* DEFAULT RESPONSIVE THEME: monochrome (No shadow, border only) */
+    :root,
+    :root[data-theme="monochrome"] {
+      /* Light Mode Default: #333333 Card, #F5F5F5 Text */
       --bg-card: #333333;
-      --text-main: #ffffff;
-      --text-sub: rgba(255, 255, 255, 0.72);
-      --border-color: rgba(0, 0, 0, 0.16);
-      --bar-bg: rgba(255, 255, 255, 0.24);
-      --bar-fill: #ffffff;
+      --text-main: #F5F5F5;
+      --text-sub: rgba(245, 245, 245, 0.72);
+      --border-color: rgba(51, 51, 51, 0.2);
+      --bar-bg: rgba(245, 245, 245, 0.24);
+      --bar-fill: #F5F5F5;
       --card-radius: 14px;
     }
 
     @media (prefers-color-scheme: dark) {
-      :root {
-        /* Dark Mode Default: White Card, Black Text */
-        --bg-card: #ffffff;
-        --text-main: #141414;
-        --text-sub: rgba(20, 20, 20, 0.65);
-        --border-color: rgba(255, 255, 255, 0.22);
-        --bar-bg: rgba(0, 0, 0, 0.14);
-        --bar-fill: #141414;
+      :root:not([data-theme="warm-taupe"]) {
+        /* Dark Mode Default: #333333 Card, #F5F5F5 Text */
+        --bg-card: #333333;
+        --text-main: #F5F5F5;
+        --text-sub: rgba(245, 245, 245, 0.72);
+        --border-color: #4A4A4A;
+        --bar-bg: rgba(245, 245, 245, 0.24);
+        --bar-fill: #F5F5F5;
       }
+    }
+
+    :root[data-theme="warm-taupe"] {
+      --bg-card: #F7F5F2;
+      --text-main: #766B60;
+      --text-sub: #8E847A;
+      --border-color: #E5E0D8;
+      --bar-bg: rgba(118, 107, 96, 0.22);
+      --bar-fill: #766B60;
     }
 
     html, body {
       width: 100%;
       height: 100%;
+      color-scheme: light dark;
       background: transparent !important;
       display: flex;
       align-items: center;
@@ -451,6 +463,15 @@
   <script>
     const STORAGE_KEY = 'notion_podcast_widget_v1';
     const urlParams = new URLSearchParams(window.location.search);
+    const THEME_PRESETS = {
+      'monochrome': { bg: '#333333', text: '#F5F5F5' },
+      'warm-taupe': { bg: '#F7F5F2', text: '#766B60' }
+    };
+
+    function getActiveThemeName() {
+      const param = (urlParams.get('theme') || '').trim().toLowerCase();
+      return param === 'warm-taupe' ? 'warm-taupe' : 'monochrome';
+    }
 
     const DEFAULTS = {
       podcastUrl: 'https://open.spotify.com/show/5EqqB52m2bsr4k1Ii7sStc',
@@ -485,6 +506,10 @@
     }
 
     function applyConfig(cfg) {
+      const themeName = getActiveThemeName();
+      const root = document.documentElement;
+      root.dataset.theme = themeName;
+
       document.getElementById('episodeTitle').textContent = cfg.title || DEFAULTS.title;
       document.getElementById('showSubtitle').textContent = cfg.subtitle || DEFAULTS.subtitle;
       document.getElementById('podcastLink').href = cfg.podcastUrl || DEFAULTS.podcastUrl;
@@ -495,7 +520,6 @@
         if (cfg.podcastUrl) window.open(cfg.podcastUrl, '_blank');
       };
 
-      const root = document.documentElement;
       if (cfg.bg && cfg.text) {
         root.style.setProperty('--bg-card', cfg.bg);
         root.style.setProperty('--text-main', cfg.text);
@@ -586,12 +610,13 @@
     // Modal Events
     const modal = document.getElementById('settingsModal');
     function openSettings() {
+      const preset = THEME_PRESETS[getActiveThemeName()];
       document.getElementById('inputPodcastUrl').value = config.podcastUrl || '';
       document.getElementById('inputEpisodeTitle').value = config.title || '';
       document.getElementById('inputShowSubtitle').value = config.subtitle || '';
       document.getElementById('inputCoverUrl').value = config.cover || '';
-      const bg = config.bg || '#333333';
-      const text = config.text || '#ffffff';
+      const bg = config.bg || preset.bg;
+      const text = config.text || preset.text;
       document.getElementById('pickerBg').value = bg;
       document.getElementById('hexBg').value = bg;
       document.getElementById('pickerText').value = text;
@@ -604,13 +629,14 @@
     document.getElementById('closeSettingsBtn').addEventListener('click', () => modal.classList.remove('active'));
 
     document.getElementById('saveBtn').addEventListener('click', () => {
+      const preset = THEME_PRESETS[getActiveThemeName()];
       config = {
         podcastUrl: document.getElementById('inputPodcastUrl').value.trim() || DEFAULTS.podcastUrl,
         title: document.getElementById('inputEpisodeTitle').value.trim() || DEFAULTS.title,
         subtitle: document.getElementById('inputShowSubtitle').value.trim() || DEFAULTS.subtitle,
         cover: document.getElementById('inputCoverUrl').value.trim() || DEFAULTS.cover,
-        bg: normalizeHex(document.getElementById('hexBg').value) || '#333333',
-        text: normalizeHex(document.getElementById('hexText').value) || '#ffffff'
+        bg: normalizeHex(document.getElementById('hexBg').value) || preset.bg,
+        text: normalizeHex(document.getElementById('hexText').value) || preset.text
       };
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); } catch (e) {}
       applyConfig(config);
@@ -630,9 +656,12 @@
     }
 
     document.getElementById('copyUrlBtn').addEventListener('click', () => {
+      const themeName = getActiveThemeName();
+      const preset = THEME_PRESETS[themeName];
       const params = new URLSearchParams();
-      const bg = (normalizeHex(document.getElementById('hexBg').value) || '#333333').replace('#', '');
-      const text = (normalizeHex(document.getElementById('hexText').value) || '#ffffff').replace('#', '');
+      params.set('theme', themeName);
+      const bg = (normalizeHex(document.getElementById('hexBg').value) || preset.bg).replace('#', '');
+      const text = (normalizeHex(document.getElementById('hexText').value) || preset.text).replace('#', '');
       params.set('bg', bg);
       params.set('text', text);
 

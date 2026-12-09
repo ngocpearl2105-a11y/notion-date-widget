@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>Notion Aesthetic Flip Clock</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,28 +17,26 @@
       -webkit-user-select: none;
     }
 
-    /* DEFAULT RESPONSIVE THEME (No shadow, clean border) */
-    :root {
-      /* Light Mode Default: Black card, White text */
-      --card-bg: #0d0d0d;
-      --text-color: #ffffff;
-      --border-color: rgba(0, 0, 0, 0.15);
-      --slit-line: rgba(255, 255, 255, 0.15);
+    /* DEFAULT RESPONSIVE THEME: monochrome (No shadow, clean border) */
+    :root,
+    :root[data-theme="monochrome"] {
+      --card-bg: #333333;
+      --text-color: #F5F5F5;
+      --border-color: #4A4A4A;
+      --slit-line: rgba(245, 245, 245, 0.15);
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        /* Dark Mode Default: White card, Black text */
-        --card-bg: #ffffff;
-        --text-color: #0d0d0d;
-        --border-color: rgba(255, 255, 255, 0.2);
-        --slit-line: rgba(0, 0, 0, 0.12);
-      }
+    :root[data-theme="warm-taupe"] {
+      --card-bg: #BDB6AC;
+      --text-color: #FFFFFF;
+      --border-color: #E5E0D8;
+      --slit-line: rgba(255, 255, 255, 0.35);
     }
 
     html, body {
       width: 100%;
       height: 100%;
+      color-scheme: light dark;
       background: transparent !important;
       overflow: hidden;
       display: flex;
@@ -370,6 +369,15 @@
   <script>
     const STORAGE_KEY = 'notion_flip_clock_theme_v1';
     const urlParams = new URLSearchParams(window.location.search);
+    const THEME_PRESETS = {
+      'monochrome': { bg: '#333333', text: '#F5F5F5', border: '#4A4A4A' },
+      'warm-taupe': { bg: '#BDB6AC', text: '#FFFFFF', border: '#E5E0D8' }
+    };
+
+    function getActiveThemeName() {
+      const param = (urlParams.get('theme') || '').trim().toLowerCase();
+      return param === 'warm-taupe' ? 'warm-taupe' : 'monochrome';
+    }
 
     function normalizeHex(val) {
       if (!val) return null;
@@ -378,8 +386,12 @@
       return null;
     }
 
-    // Priority: 1. Local user override -> 2. URL Template Params (?bg=&text=&border=) -> 3. Auto Device Responsive
+    // Priority: 1. Local user override -> 2. URL Template Params (?theme= & ?bg=&text=&border=) -> 3. Theme Preset
     function loadTheme() {
+      const themeName = getActiveThemeName();
+      const root = document.documentElement;
+      root.dataset.theme = themeName;
+
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) {}
 
@@ -389,7 +401,6 @@
 
       const active = saved || ((urlBg || urlText) ? { bg: urlBg, text: urlText, border: urlBorder } : null);
 
-      const root = document.documentElement;
       if (active && active.bg && active.text) {
         root.style.setProperty('--card-bg', active.bg);
         root.style.setProperty('--text-color', active.text);
@@ -423,10 +434,10 @@
     const modal = document.getElementById('settingsModal');
     document.getElementById('openSettingsBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      const computed = getComputedStyle(document.documentElement);
-      const bg = (currentTheme && currentTheme.bg) || '#0d0d0d';
-      const text = (currentTheme && currentTheme.text) || '#ffffff';
-      const border = (currentTheme && currentTheme.border) || '#262626';
+      const preset = THEME_PRESETS[getActiveThemeName()];
+      const bg = (currentTheme && currentTheme.bg) || preset.bg;
+      const text = (currentTheme && currentTheme.text) || preset.text;
+      const border = (currentTheme && currentTheme.border) || preset.border;
 
       document.getElementById('pickerBg').value = bg;
       document.getElementById('hexBg').value = bg;
@@ -440,23 +451,42 @@
     document.getElementById('closeSettingsBtn').addEventListener('click', () => modal.classList.remove('active'));
 
     document.getElementById('saveBtn').addEventListener('click', () => {
+      const preset = THEME_PRESETS[getActiveThemeName()];
       const cfg = {
-        bg: normalizeHex(document.getElementById('hexBg').value) || '#0d0d0d',
-        text: normalizeHex(document.getElementById('hexText').value) || '#ffffff',
-        border: normalizeHex(document.getElementById('hexBorder').value) || '#262626'
+        bg: normalizeHex(document.getElementById('hexBg').value) || preset.bg,
+        text: normalizeHex(document.getElementById('hexText').value) || preset.text,
+        border: normalizeHex(document.getElementById('hexBorder').value) || preset.border
       };
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
       currentTheme = loadTheme();
       modal.classList.remove('active');
     });
 
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
     document.getElementById('copyUrlBtn').addEventListener('click', () => {
-      const bg = (normalizeHex(document.getElementById('hexBg').value) || '#0d0d0d').replace('#', '');
-      const text = (normalizeHex(document.getElementById('hexText').value) || '#ffffff').replace('#', '');
-      const border = (normalizeHex(document.getElementById('hexBorder').value) || '#262626').replace('#', '');
+      const preset = THEME_PRESETS[getActiveThemeName()];
+      const bg = (normalizeHex(document.getElementById('hexBg').value) || preset.bg).replace('#', '');
+      const text = (normalizeHex(document.getElementById('hexText').value) || preset.text).replace('#', '');
+      const border = (normalizeHex(document.getElementById('hexBorder').value) || preset.border).replace('#', '');
+      const params = new URLSearchParams();
+      params.set('theme', getActiveThemeName());
+      params.set('bg', bg);
+      params.set('text', text);
+      params.set('border', border);
       const baseUrl = window.location.origin + window.location.pathname;
-      const fullUrl = `${baseUrl}?bg=${bg}&text=${text}&border=${border}`;
-      navigator.clipboard.writeText(fullUrl);
+      const fullUrl = `${baseUrl}?${params.toString()}`;
+      copyTextFallback(fullUrl);
       const btn = document.getElementById('copyUrlBtn');
       btn.textContent = '✓ Copied URL!';
       setTimeout(() => btn.textContent = '📋 Copy Template URL', 1800);

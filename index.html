@@ -3,23 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>Date Widget</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@500;600&display=swap" rel="stylesheet">
   <style>
-    :root {
+    :root,
+    :root[data-theme="monochrome"] {
       --bg-color: transparent;
-      --text-color: #8c3b3b;
-      --subtext-color: #9c5050;
+      --card-bg: #F5F5F5;
+      --text-color: #333333;
+      --subtext-color: rgba(51, 51, 51, 0.65);
+      --border-color: #E5E5E5;
     }
 
     @media (prefers-color-scheme: dark) {
-      :root {
-        --bg-color: #191919;
-        --text-color: #e5989b;
-        --subtext-color: #d68084;
+      :root:not([data-theme="warm-taupe"]) {
+        --bg-color: transparent;
+        --card-bg: #333333;
+        --text-color: #F5F5F5;
+        --subtext-color: rgba(245, 245, 245, 0.65);
+        --border-color: #4A4A4A;
       }
+    }
+
+    :root[data-theme="warm-taupe"] {
+      --bg-color: transparent;
+      --card-bg: #F7F5F2;
+      --text-color: #766B60;
+      --subtext-color: #8E847A;
+      --border-color: #E5E0D8;
     }
 
     * {
@@ -28,7 +42,8 @@
       padding: 0;
     }
 
-    body {
+    html, body {
+      color-scheme: light dark;
       background-color: var(--bg-color);
       width: 100vw;
       height: 100vh;
@@ -45,6 +60,11 @@
       align-items: center;
       justify-content: center;
       text-align: center;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 20px;
+      box-shadow: none !important;
     }
 
     .day-name {
@@ -83,6 +103,10 @@
   </div>
 
   <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const themeParam = (urlParams.get('theme') || '').trim().toLowerCase();
+    document.documentElement.dataset.theme = themeParam === 'warm-taupe' ? 'warm-taupe' : 'monochrome';
+
     const now = new Date();
     const days = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
     
