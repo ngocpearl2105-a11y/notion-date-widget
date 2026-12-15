@@ -25,6 +25,7 @@
       --text-muted: rgba(51, 51, 51, 0.28);
       --text-weekday: rgba(51, 51, 51, 0.7);
       --pill-bg: #EBEBEB;
+      --header-text: #333333;
       --today-bg: #333333;
       --today-text: #F5F5F5;
       --border-color: #E5E5E5;
@@ -38,6 +39,7 @@
         --text-muted: rgba(245, 245, 245, 0.28);
         --text-weekday: rgba(245, 245, 245, 0.7);
         --pill-bg: #262626;
+        --header-text: #F5F5F5;
         --today-bg: #F5F5F5;
         --today-text: #333333;
         --border-color: #4A4A4A;
@@ -50,6 +52,7 @@
       --text-muted: rgba(118, 107, 96, 0.35);
       --text-weekday: #8E847A;
       --pill-bg: #F7F5F2;
+      --header-text: #766B60;
       --today-bg: #766B60;
       --today-text: #FFFFFF;
       --border-color: #E5E0D8;
@@ -134,7 +137,7 @@
       border-radius: 6px;
       border: none;
       background: transparent;
-      color: var(--text-main);
+      color: var(--header-text);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -147,7 +150,7 @@
     .month-label {
       font-size: clamp(13px, 4.5cqw, 15px);
       font-weight: 700;
-      color: var(--text-main);
+      color: var(--header-text);
       letter-spacing: -0.01em;
       cursor: pointer;
     }
@@ -211,10 +214,11 @@
       backdrop-filter: blur(8px);
       border-radius: var(--card-radius);
       z-index: 100;
-      padding: 14px;
+      padding: 12px 14px;
       display: none;
       flex-direction: column;
       justify-content: space-between;
+      overflow-y: auto;
       color: #ffffff;
     }
     .modal-overlay.active { display: flex; }
@@ -232,7 +236,7 @@
     .modal-body {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       margin: 6px 0;
     }
     .color-row {
@@ -341,6 +345,20 @@
             </div>
           </div>
           <div class="color-row">
+            <label>Month Header Text:</label>
+            <div class="color-inputs">
+              <input type="color" id="pickerHeaderText" value="#333333">
+              <input type="text" id="hexHeaderText" value="#333333" maxlength="7">
+            </div>
+          </div>
+          <div class="color-row">
+            <label>Today Text:</label>
+            <div class="color-inputs">
+              <input type="color" id="pickerTodayText" value="#f5f5f5">
+              <input type="text" id="hexTodayText" value="#f5f5f5" maxlength="7">
+            </div>
+          </div>
+          <div class="color-row">
             <label>Border Color:</label>
             <div class="color-inputs">
               <input type="color" id="pickerBorder" value="#e5e5e5">
@@ -363,8 +381,8 @@
     const STORAGE_KEY = 'notion_calendar_widget_v1';
     const urlParams = new URLSearchParams(window.location.search);
     const THEME_PRESETS = {
-      'monochrome': { bg: '#F5F5F5', text: '#333333', accent: '#EBEBEB', border: '#E5E5E5' },
-      'warm-taupe': { bg: '#FFFFFF', text: '#766B60', accent: '#F7F5F2', border: '#E5E0D8' }
+      'monochrome': { bg: '#F5F5F5', text: '#333333', accent: '#EBEBEB', headerText: '#333333', todayText: '#F5F5F5', border: '#E5E5E5' },
+      'warm-taupe': { bg: '#FFFFFF', text: '#766B60', accent: '#F7F5F2', headerText: '#766B60', todayText: '#FFFFFF', border: '#E5E0D8' }
     };
 
     function getActiveThemeName() {
@@ -391,31 +409,39 @@
       const urlBg = normalizeHex(urlParams.get('bg'));
       const urlText = normalizeHex(urlParams.get('text'));
       const urlAccent = normalizeHex(urlParams.get('accent'));
+      const urlHeaderText = normalizeHex(urlParams.get('headerText'));
+      const urlTodayText = normalizeHex(urlParams.get('todayText'));
       const urlBorder = normalizeHex(urlParams.get('border'));
 
-      const active = saved || ((urlBg || urlText) ? {
+      const active = saved || ((urlBg || urlText || urlHeaderText || urlTodayText) ? {
         bg: urlBg || preset.bg,
         text: urlText || preset.text,
         accent: urlAccent || preset.accent,
+        headerText: urlHeaderText || preset.headerText,
+        todayText: urlTodayText || preset.todayText,
         border: urlBorder || preset.border
       } : null);
 
       if (active && active.bg && active.text) {
+        const headerText = active.headerText || active.text;
+        const todayText = active.todayText || active.text;
         root.style.setProperty('--bg-card', active.bg);
         root.style.setProperty('--text-main', active.text);
         root.style.setProperty('--text-muted', active.text + '44');
         root.style.setProperty('--text-weekday', active.text + 'bb');
         root.style.setProperty('--pill-bg', active.accent || (active.text + '18'));
+        root.style.setProperty('--header-text', headerText);
         root.style.setProperty('--today-bg', active.accent || (active.text + '24'));
-        root.style.setProperty('--today-text', active.text);
+        root.style.setProperty('--today-text', todayText);
         root.style.setProperty('--border-color', active.border || (active.text + '22'));
-        return active;
+        return { ...active, headerText, todayText };
       } else {
         root.style.removeProperty('--bg-card');
         root.style.removeProperty('--text-main');
         root.style.removeProperty('--text-muted');
         root.style.removeProperty('--text-weekday');
         root.style.removeProperty('--pill-bg');
+        root.style.removeProperty('--header-text');
         root.style.removeProperty('--today-bg');
         root.style.removeProperty('--today-text');
         root.style.removeProperty('--border-color');
@@ -436,6 +462,8 @@
     bindColorPair('pickerBg', 'hexBg');
     bindColorPair('pickerText', 'hexText');
     bindColorPair('pickerAccent', 'hexAccent');
+    bindColorPair('pickerHeaderText', 'hexHeaderText');
+    bindColorPair('pickerTodayText', 'hexTodayText');
     bindColorPair('pickerBorder', 'hexBorder');
 
     // Calendar Logic (Monday First)
@@ -518,6 +546,8 @@
       const bg = (currentTheme && currentTheme.bg) || preset.bg;
       const text = (currentTheme && currentTheme.text) || preset.text;
       const accent = (currentTheme && currentTheme.accent) || preset.accent;
+      const headerText = (currentTheme && currentTheme.headerText) || preset.headerText;
+      const todayText = (currentTheme && currentTheme.todayText) || preset.todayText;
       const border = (currentTheme && currentTheme.border) || preset.border;
 
       document.getElementById('pickerBg').value = bg;
@@ -526,6 +556,10 @@
       document.getElementById('hexText').value = text;
       document.getElementById('pickerAccent').value = accent;
       document.getElementById('hexAccent').value = accent;
+      document.getElementById('pickerHeaderText').value = headerText;
+      document.getElementById('hexHeaderText').value = headerText;
+      document.getElementById('pickerTodayText').value = todayText;
+      document.getElementById('hexTodayText').value = todayText;
       document.getElementById('pickerBorder').value = border;
       document.getElementById('hexBorder').value = border;
       modal.classList.add('active');
@@ -539,6 +573,8 @@
         bg: normalizeHex(document.getElementById('hexBg').value) || preset.bg,
         text: normalizeHex(document.getElementById('hexText').value) || preset.text,
         accent: normalizeHex(document.getElementById('hexAccent').value) || preset.accent,
+        headerText: normalizeHex(document.getElementById('hexHeaderText').value) || preset.headerText,
+        todayText: normalizeHex(document.getElementById('hexTodayText').value) || preset.todayText,
         border: normalizeHex(document.getElementById('hexBorder').value) || preset.border
       };
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
@@ -563,12 +599,16 @@
       const bg = (normalizeHex(document.getElementById('hexBg').value) || preset.bg).replace('#', '');
       const text = (normalizeHex(document.getElementById('hexText').value) || preset.text).replace('#', '');
       const accent = (normalizeHex(document.getElementById('hexAccent').value) || preset.accent).replace('#', '');
+      const headerText = (normalizeHex(document.getElementById('hexHeaderText').value) || preset.headerText).replace('#', '');
+      const todayText = (normalizeHex(document.getElementById('hexTodayText').value) || preset.todayText).replace('#', '');
       const border = (normalizeHex(document.getElementById('hexBorder').value) || preset.border).replace('#', '');
       const params = new URLSearchParams();
       params.set('theme', getActiveThemeName());
       params.set('bg', bg);
       params.set('text', text);
       params.set('accent', accent);
+      params.set('headerText', headerText);
+      params.set('todayText', todayText);
       params.set('border', border);
       const baseUrl = window.location.origin + window.location.pathname;
       const fullUrl = `${baseUrl}?${params.toString()}`;
