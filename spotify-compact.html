@@ -554,8 +554,9 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'notion_spotify_compact_v1';
+    const BASE_STORAGE_KEY = 'notion_spotify_compact_v1';
     const urlParams = new URLSearchParams(window.location.search);
+    const STORAGE_KEY = BASE_STORAGE_KEY + ':' + (urlParams.get('id') || window.location.search || 'default');
     const THEME_PRESETS = {
       'monochrome': { bg: '#333333', text: '#F5F5F5' },
       'warm-taupe': { bg: '#F7F5F2', text: '#766B60' }

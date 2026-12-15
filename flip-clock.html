@@ -367,8 +367,9 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'notion_flip_clock_theme_v1';
+    const BASE_STORAGE_KEY = 'notion_flip_clock_theme_v1';
     const urlParams = new URLSearchParams(window.location.search);
+    const STORAGE_KEY = BASE_STORAGE_KEY + ':' + (urlParams.get('id') || window.location.search || 'default');
     const THEME_PRESETS = {
       'monochrome': { bg: '#333333', text: '#F5F5F5', border: '#4A4A4A' },
       'warm-taupe': { bg: '#BDB6AC', text: '#FFFFFF', border: '#E5E0D8' }
