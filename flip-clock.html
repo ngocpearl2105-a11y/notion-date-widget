@@ -53,7 +53,6 @@
       align-items: center;
       justify-content: center;
       padding: 4px;
-      container-type: inline-size;
     }
 
     /* Settings Gear Button (Shows on hover) */
@@ -83,15 +82,26 @@
       transform: scale(1.1);
       background: rgba(128, 128, 128, 0.45);
     }
+    @media (hover: none) {
+      .settings-btn {
+        opacity: 0.45;
+      }
+    }
 
     .clock-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 3.5cqw;
-      width: 100%;
-      max-width: 480px;
+      grid-template-rows: 1fr;
+      column-gap: 3.5%;
+      width: min(100%, calc((100vh - 8px) * 1.55), 480px);
       aspect-ratio: 1.55 / 1;
+      container-type: inline-size;
       cursor: pointer;
+    }
+    @supports (height: 100dvh) {
+      .clock-grid {
+        width: min(100%, calc((100dvh - 8px) * 1.55), 480px);
+      }
     }
 
     /* 3D Flip Card - NO SHADOW, BORDER ONLY */
