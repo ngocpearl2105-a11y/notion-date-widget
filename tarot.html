@@ -11,53 +11,55 @@
   <style>
     :root,
     :root[data-theme="celestial"] {
-      --card-bg: #0E1D2A;
-      --card-bg-elevated: #16293A;
-      --panel-bg: rgba(22, 41, 58, 0.56);
+      --card-bg: #0A1824;
+      --card-bg-mid: #102435;
+      --panel-bg: rgba(11, 25, 38, 0.80);
       --text-primary: #F6F2E9;
-      --text-accent: #E4C385;
-      --text-muted: #8FA6B8;
-      --border-outer: rgba(228, 195, 133, 0.42);
-      --border-inner: rgba(228, 195, 133, 0.16);
-      --pill-bg: rgba(22, 41, 58, 0.92);
-      --pill-border: rgba(228, 195, 133, 0.28);
-      --btn-primary-bg: #E4C385;
-      --btn-primary-text: #0E1D2A;
-      --btn-ghost-bg: rgba(22, 41, 58, 0.8);
+      --text-accent: #E8C587;
+      --text-muted: #98B0C2;
+      --border-outer: rgba(232, 197, 135, 0.52);
+      --border-inner: rgba(232, 197, 135, 0.22);
+      --pill-bg: rgba(14, 30, 44, 0.88);
+      --pill-border: rgba(232, 197, 135, 0.34);
+      --btn-primary-bg: #E8C587;
+      --btn-primary-text: #0A1824;
+      --btn-ghost-bg: rgba(14, 30, 44, 0.84);
       --btn-ghost-text: #F6F2E9;
-      --btn-ghost-border: rgba(228, 195, 133, 0.34);
-      --badge-rev-bg: rgba(228, 195, 133, 0.16);
-      --badge-rev-text: #E4C385;
+      --btn-ghost-border: rgba(232, 197, 135, 0.38);
+      --badge-rev-bg: rgba(232, 197, 135, 0.16);
+      --badge-rev-text: #E8C587;
       --art-frame-bg: #F6F2E9;
-      --art-frame-border: rgba(228, 195, 133, 0.55);
+      --art-frame-border: rgba(232, 197, 135, 0.58);
+      --sky-opacity: 0.72;
     }
 
     :root[data-theme="parchment"] {
       --card-bg: #F6F2E9;
-      --card-bg-elevated: #EFE9DC;
-      --panel-bg: rgba(239, 233, 220, 0.72);
+      --card-bg-mid: #EDE5D4;
+      --panel-bg: rgba(246, 242, 233, 0.86);
       --text-primary: #182633;
       --text-accent: #8E6829;
       --text-muted: #5A6B78;
-      --border-outer: rgba(197, 158, 89, 0.56);
-      --border-inner: rgba(197, 158, 89, 0.22);
-      --pill-bg: #EFE9DC;
-      --pill-border: rgba(197, 158, 89, 0.42);
+      --border-outer: rgba(184, 146, 78, 0.62);
+      --border-inner: rgba(184, 146, 78, 0.25);
+      --pill-bg: rgba(239, 233, 220, 0.92);
+      --pill-border: rgba(184, 146, 78, 0.42);
       --btn-primary-bg: #182633;
       --btn-primary-text: #F6F2E9;
-      --btn-ghost-bg: #F6F2E9;
+      --btn-ghost-bg: rgba(246, 242, 233, 0.92);
       --btn-ghost-text: #182633;
       --btn-ghost-border: rgba(24, 38, 51, 0.26);
       --badge-rev-bg: rgba(142, 104, 41, 0.14);
       --badge-rev-text: #8E6829;
       --art-frame-bg: #F6F2E9;
-      --art-frame-border: rgba(197, 158, 89, 0.6);
+      --art-frame-border: rgba(184, 146, 78, 0.62);
+      --sky-opacity: 0.22;
     }
 
     :root[data-theme="monochrome"] {
       --card-bg: #F5F5F5;
-      --card-bg-elevated: #EAEAEA;
-      --panel-bg: rgba(235, 235, 235, 0.75);
+      --card-bg-mid: #EAEAEA;
+      --panel-bg: rgba(235, 235, 235, 0.85);
       --text-primary: #222222;
       --text-accent: #222222;
       --text-muted: #666666;
@@ -74,13 +76,14 @@
       --badge-rev-text: #333333;
       --art-frame-bg: #F6F2E9;
       --art-frame-border: #D5D5D5;
+      --sky-opacity: 0;
     }
 
     @media (prefers-color-scheme: dark) {
       :root[data-theme="monochrome"] {
         --card-bg: #202124;
-        --card-bg-elevated: #2A2B2F;
-        --panel-bg: rgba(42, 43, 47, 0.72);
+        --card-bg-mid: #2A2B2F;
+        --panel-bg: rgba(42, 43, 47, 0.85);
         --text-primary: #F2F2F2;
         --text-accent: #F2F2F2;
         --text-muted: #A3A3A3;
@@ -97,14 +100,11 @@
         --badge-rev-text: #EAEAEA;
         --art-frame-bg: #F6F2E9;
         --art-frame-border: #484A50;
+        --sky-opacity: 0;
       }
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
@@ -123,14 +123,13 @@
     .sanctuary-shell {
       position: relative;
       width: 100%;
-      max-width: 780px;
-      background: var(--card-bg);
-      background-image: radial-gradient(circle at 24% 28%, var(--card-bg-elevated) 0%, var(--card-bg) 78%);
+      max-width: 790px;
+      background: radial-gradient(circle at 75% 18%, var(--card-bg-mid) 0%, var(--card-bg) 78%);
       border: 1px solid var(--border-outer);
       border-radius: 14px;
       box-shadow: none !important;
-      padding: 16px 20px;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
+      padding: 15px 20px;
+      overflow: hidden;
     }
 
     .sanctuary-shell::after {
@@ -140,16 +139,39 @@
       border: 1px solid var(--border-inner);
       border-radius: 10px;
       pointer-events: none;
+      z-index: 3;
+    }
+
+    .sky-backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: var(--sky-opacity);
+      z-index: 0;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
     }
 
     .shell-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border-inner);
-      margin-bottom: 14px;
+      margin-bottom: 13px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .eyebrow {
@@ -160,12 +182,35 @@
       color: var(--text-accent);
     }
 
+    .back-btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-accent);
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .back-btn:hover {
+      border-color: var(--text-accent);
+    }
+
+    .back-btn.hidden {
+      display: none;
+    }
+
     .context-chip {
       font-size: 10px;
       font-weight: 400;
       color: var(--text-muted);
       letter-spacing: 0.3px;
-      text-align: right;
     }
 
     /* PRE-DRAW INVITING STATE */
@@ -175,8 +220,8 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 8px 10px 10px;
-      gap: 12px;
+      padding: 4px 10px 8px;
+      gap: 11px;
     }
 
     .predraw-stage.hidden,
@@ -185,8 +230,8 @@
     }
 
     .flip-scene {
-      width: 174px;
-      height: 302px;
+      width: 184px;
+      height: 318px;
       perspective: 1200px;
       cursor: pointer;
     }
@@ -214,15 +259,15 @@
     }
 
     .card-face-back {
-      background: #0E1D2A;
+      background: #0A1824;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.25s ease;
+      transition: border-color 0.25s ease;
     }
 
     .flip-scene:hover .card-face-back {
-      border-color: #E4C385;
+      border-color: #E8C587;
     }
 
     .card-face-front {
@@ -251,7 +296,7 @@
       font-style: italic;
       font-size: 14px;
       color: var(--text-primary);
-      max-width: 360px;
+      max-width: 370px;
       line-height: 1.45;
     }
 
@@ -261,7 +306,7 @@
       grid-template-columns: 186px 1fr;
       gap: 20px;
       align-items: start;
-      animation: fadeSlideIn 0.42s ease;
+      animation: fadeSlideIn 0.4s ease;
     }
 
     @keyframes fadeSlideIn {
@@ -290,17 +335,17 @@
       border-radius: 9px;
       overflow: hidden;
       transform-style: preserve-3d;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
 
     .revealed-art.flipping {
       transform: rotateY(180deg);
-      opacity: 0.4;
+      opacity: 0.38;
     }
 
     .card-meta-sub {
       font-size: 9.5px;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
       color: var(--text-muted);
       text-align: center;
@@ -310,13 +355,13 @@
     .editorial-column {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
     .title-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
@@ -324,7 +369,7 @@
 
     .card-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 500;
       line-height: 1.15;
       color: var(--text-accent);
@@ -418,21 +463,19 @@
       font-family: 'Poppins', sans-serif;
       font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       border-radius: 8px;
       padding: 8px 14px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: opacity 0.18s ease, transform 0.15s ease, background-color 0.18s ease;
+      transition: opacity 0.18s ease, transform 0.15s ease;
       box-shadow: none !important;
       white-space: nowrap;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
+    .btn:active { transform: scale(0.98); }
 
     .btn-primary {
       background: var(--btn-primary-bg);
@@ -441,19 +484,13 @@
       font-weight: 600;
     }
 
-    .btn-primary:hover {
-      opacity: 0.92;
-    }
-
     .btn-ghost {
       background: var(--btn-ghost-bg);
       color: var(--btn-ghost-text);
       border: 1px solid var(--btn-ghost-border);
     }
 
-    .btn-ghost:hover {
-      border-color: var(--text-accent);
-    }
+    .btn-ghost:hover { border-color: var(--text-accent); }
 
     .status-note {
       font-size: 10px;
@@ -469,204 +506,280 @@
     }
 
     @media (max-width: 600px) {
-      .sanctuary-shell {
-        max-width: 420px;
-        padding: 14px 14px 15px;
-      }
-      .shell-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 3px;
-        margin-bottom: 12px;
-      }
-      .context-chip {
-        text-align: left;
-      }
-      .revealed-stage {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-      .art-column {
-        width: 100%;
-      }
-      .revealed-art-scene {
-        width: 156px;
-        height: 270px;
-      }
-      .card-title {
-        font-size: 22px;
-      }
-      .actions-row {
-        justify-content: stretch;
-      }
-      .actions-row .btn {
-        flex: 1 1 auto;
-        justify-content: center;
-      }
-      .status-note {
-        width: 100%;
-        text-align: center;
-        margin-left: 0;
-      }
+      .sanctuary-shell { max-width: 420px; padding: 14px; }
+      .shell-header { gap: 6px; margin-bottom: 12px; }
+      .context-chip { width: 100%; }
+      .revealed-stage { grid-template-columns: 1fr; gap: 14px; }
+      .revealed-art-scene { width: 156px; height: 270px; }
+      .card-title { font-size: 22px; }
+      .actions-row .btn { flex: 1 1 auto; justify-content: center; }
+      .status-note { width: 100%; text-align: center; margin-left: 0; }
     }
   </style>
 </head>
 <body>
   <main class="sanctuary-shell" aria-label="Interactive Daily Tarot Card Drawer">
-    <header class="shell-header">
-      <div class="eyebrow">Daily Tarot Sanctuary</div>
-      <div id="context-chip" class="context-chip">---</div>
-    </header>
+    <!-- Painterly Oil-Etched Celestial Sky Backdrop -->
+    <svg class="sky-backdrop" viewBox="0 0 790 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="oil-grain-tarot">
+          <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+          <feComponentTransfer><feFuncA type="linear" slope="0.06" /></feComponentTransfer>
+        </filter>
+        <linearGradient id="cloud-lit-t" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#E8C587" stop-opacity="0.65" />
+          <stop offset="38%" stop-color="#45667B" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#193042" stop-opacity="0.88" />
+        </linearGradient>
+        <linearGradient id="cloud-top-t" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#E8C587" stop-opacity="0.45" />
+          <stop offset="45%" stop-color="#355367" stop-opacity="0.62" />
+          <stop offset="100%" stop-color="#142736" stop-opacity="0.85" />
+        </linearGradient>
+      </defs>
 
-    <!-- Pre-Draw Card Back View -->
-    <section id="predraw-stage" class="predraw-stage">
-      <div id="flip-scene" class="flip-scene" role="button" tabindex="0" aria-label="Draw today's tarot card">
-        <div id="flip-card" class="flip-card">
-          <div class="card-face card-face-back">
-            <!-- Vintage Celestial Etching Card Back SVG -->
-            <svg viewBox="0 0 240 416" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <radialGradient id="back-glow" cx="50%" cy="50%" r="58%">
-                  <stop offset="0%" stop-color="#1A3247" />
-                  <stop offset="100%" stop-color="#0E1D2A" />
-                </radialGradient>
-              </defs>
-              <rect width="240" height="416" fill="url(#back-glow)" />
+      <!-- Seamless edge-to-edge top & bottom layered oil clouds -->
+      <path d="M-20 -10 L810 -10 L810 68 Q748 36 688 60 Q626 26 558 58 Q490 34 422 52 Q346 28 272 56 Q198 22 126 54 Q56 28 -20 62 Z" fill="url(#cloud-top-t)" opacity="0.54" />
+      <path d="M-20 60 Q56 26 126 52 Q198 20 272 54 Q346 26 422 50 Q490 32 558 56 Q626 24 688 58 Q748 34 810 66" fill="none" stroke="#E8C587" stroke-width="0.75" opacity="0.32" />
 
-              <!-- Engraved Dusty Blue Celestial Clouds -->
-              <g fill="#355367" opacity="0.48">
-                <path d="M12 66 Q32 48 56 58 Q74 44 96 58 Q68 74 12 72 Z" />
-                <path d="M228 66 Q208 48 184 58 Q166 44 144 58 Q172 74 228 72 Z" />
-                <path d="M12 350 Q32 368 56 358 Q74 372 96 358 Q68 342 12 344 Z" />
-                <path d="M228 350 Q208 368 184 358 Q166 372 144 358 Q172 342 228 344 Z" />
-              </g>
+      <path d="M-20 495 L-20 418 Q54 374 128 408 Q204 366 282 406 Q362 384 438 416 Q518 378 598 412 Q674 368 746 404 Q780 388 810 408 L810 495 Z" fill="url(#cloud-lit-t)" opacity="0.56" />
+      <path d="M-20 418 Q54 374 128 408 Q204 366 282 406 Q362 384 438 416 Q518 378 598 412 Q674 368 746 404 Q780 388 810 408" fill="none" stroke="#E8C587" stroke-width="0.85" opacity="0.40" />
 
-              <!-- Double Antique Gold Frame -->
-              <rect x="10" y="10" width="220" height="396" rx="7" fill="none" stroke="#E4C385" stroke-width="1.2" opacity="0.9" />
-              <rect x="16" y="16" width="208" height="384" rx="4" fill="none" stroke="#C59E59" stroke-width="0.7" opacity="0.65" />
-              <rect x="22" y="22" width="196" height="372" rx="2" fill="none" stroke="#E4C385" stroke-width="0.5" stroke-dasharray="2 3" opacity="0.45" />
+      <!-- Dual golden celestial suns upper right -->
+      <g transform="translate(692 108)" stroke="#E8C587" opacity="0.56">
+        <circle cx="0" cy="0" r="14" fill="#E8C587" fill-opacity="0.85" />
+        <line x1="0" y1="-64" x2="0" y2="-20" stroke-width="1" />
+        <line x1="0" y1="20" x2="0" y2="64" stroke-width="1" />
+        <line x1="-64" y1="0" x2="-20" y2="0" stroke-width="1" />
+        <line x1="20" y1="0" x2="64" y2="0" stroke-width="1" />
+        <line x1="-44" y1="-44" x2="-15" y2="-15" stroke-width="0.8" />
+        <line x1="44" y1="-44" x2="15" y2="-15" stroke-width="0.8" />
+        <line x1="-44" y1="44" x2="-15" y2="15" stroke-width="0.8" />
+        <line x1="44" y1="44" x2="15" y2="15" stroke-width="0.8" />
+        <line x1="-22" y1="-56" x2="-8" y2="-18" stroke-width="0.6" />
+        <line x1="22" y1="-56" x2="8" y2="-18" stroke-width="0.6" />
+        <line x1="-56" y1="22" x2="-18" y2="8" stroke-width="0.6" />
+        <line x1="56" y1="-22" x2="18" y2="-8" stroke-width="0.6" />
+      </g>
 
-              <!-- Corner 4-Point Stars -->
-              <g fill="#E4C385" opacity="0.88">
-                <path d="M30 28 L31.6 32.4 L36 34 L31.6 35.6 L30 40 L28.4 35.6 L24 34 L28.4 32.4 Z" />
-                <path d="M210 28 L211.6 32.4 L216 34 L211.6 35.6 L210 40 L208.4 35.6 L204 34 L208.4 32.4 Z" />
-                <path d="M30 376 L31.6 380.4 L36 382 L31.6 383.6 L30 388 L28.4 383.6 L24 382 L28.4 380.4 Z" />
-                <path d="M210 376 L211.6 380.4 L216 382 L211.6 383.6 L210 388 L208.4 383.6 L204 382 L208.4 380.4 Z" />
-              </g>
+      <!-- Scattered 6-point & pinpoint stars -->
+      <g fill="#E8C587" stroke="#E8C587" stroke-width="0.6" opacity="0.68">
+        <path d="M98 118 L98 130 M92 124 L104 124 M94 120 L102 128 M102 120 L94 128" />
+        <path d="M168 88 L168 98 M163 93 L173 93 M164.5 89.5 L171.5 96.5 M171.5 89.5 L164.5 96.5" />
+        <path d="M68 264 L68 274 M63 269 L73 269 M64.5 265.5 L71.5 272.5 M71.5 265.5 L64.5 272.5" />
+        <path d="M730 250 L730 262 M724 256 L736 256 M726 252 L734 260 M734 252 L726 260" />
+        <path d="M582 68 L582 78 M577 73 L587 73 M578.5 69.5 L585.5 76.5 M585.5 69.5 L578.5 76.5" />
+        <circle cx="136" cy="182" r="1.3" stroke="none" />
+        <circle cx="48" cy="196" r="1.1" stroke="none" />
+        <circle cx="628" cy="188" r="1.3" stroke="none" />
+        <circle cx="754" cy="180" r="1.1" stroke="none" />
+        <circle cx="412" cy="54" r="1.2" stroke="none" />
+        <circle cx="298" cy="340" r="1.1" stroke="none" />
+        <circle cx="496" cy="354" r="1.2" stroke="none" />
+      </g>
 
-              <!-- Top & Bottom Crescent Moons -->
-              <g stroke="#E4C385" fill="none" stroke-width="1" opacity="0.88">
-                <path d="M120 44 A15 15 0 1 0 120 74 A11 15 0 1 1 120 44 Z" fill="#E4C385" fill-opacity="0.16" />
-                <path d="M120 372 A15 15 0 1 0 120 342 A11 15 0 1 1 120 372 Z" fill="#E4C385" fill-opacity="0.16" />
-                <line x1="56" y1="86" x2="184" y2="86" stroke-width="0.6" opacity="0.45" />
-                <line x1="56" y1="330" x2="184" y2="330" stroke-width="0.6" opacity="0.45" />
-              </g>
+      <rect width="790" height="480" filter="url(#oil-grain-tarot)" />
+    </svg>
 
-              <!-- Center Sunburst & Sacred Astrolabe -->
-              <g transform="translate(120 208)">
-                <!-- Outer 16 Alternating Sun Rays -->
-                <g stroke="#E4C385" stroke-linecap="round">
-                  <line x1="0" y1="-84" x2="0" y2="-46" stroke-width="1.1" opacity="0.85" />
-                  <line x1="0" y1="46" x2="0" y2="84" stroke-width="1.1" opacity="0.85" />
-                  <line x1="-84" y1="0" x2="-46" y2="0" stroke-width="1.1" opacity="0.85" />
-                  <line x1="46" y1="0" x2="84" y2="0" stroke-width="1.1" opacity="0.85" />
+    <div class="content-layer">
+      <header class="shell-header">
+        <div class="header-left">
+          <button id="back-btn" type="button" class="back-btn hidden" aria-label="Return to card back">&larr; Back</button>
+          <div class="eyebrow">Daily Tarot Sanctuary</div>
+        </div>
+        <div id="context-chip" class="context-chip">---</div>
+      </header>
 
-                  <line x1="-58" y1="-58" x2="-33" y2="-33" stroke-width="0.9" opacity="0.7" />
-                  <line x1="58" y1="-58" x2="33" y2="-33" stroke-width="0.9" opacity="0.7" />
-                  <line x1="-58" y1="58" x2="-33" y2="33" stroke-width="0.9" opacity="0.7" />
-                  <line x1="58" y1="58" x2="33" y2="33" stroke-width="0.9" opacity="0.7" />
+      <!-- Pre-Draw Card Back View -->
+      <section id="predraw-stage" class="predraw-stage">
+        <div id="flip-scene" class="flip-scene" role="button" tabindex="0" aria-label="Draw today's tarot card">
+          <div id="flip-card" class="flip-card">
+            <div class="card-face card-face-back">
+              <!-- Painterly Oil-Etched Celestial Card Back SVG (inspired by vintage astronomical engravings) -->
+              <svg viewBox="0 0 240 416" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <radialGradient id="cb-sky" cx="62%" cy="28%" r="76%">
+                    <stop offset="0%" stop-color="#132A3E" />
+                    <stop offset="65%" stop-color="#0B1926" />
+                    <stop offset="100%" stop-color="#07121C" />
+                  </radialGradient>
+                  <linearGradient id="cb-cloud-warm" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#EECA8B" />
+                    <stop offset="28%" stop-color="#7B8E94" />
+                    <stop offset="65%" stop-color="#355367" />
+                    <stop offset="100%" stop-color="#183042" />
+                  </linearGradient>
+                  <linearGradient id="cb-cloud-cool" x1="0%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#D9B273" stop-opacity="0.88" />
+                    <stop offset="35%" stop-color="#3F6076" />
+                    <stop offset="100%" stop-color="#142939" />
+                  </linearGradient>
+                  <radialGradient id="cb-sun-orb" cx="42%" cy="38%" r="68%">
+                    <stop offset="0%" stop-color="#FAEBCA" />
+                    <stop offset="60%" stop-color="#E8C27C" />
+                    <stop offset="100%" stop-color="#C8964B" />
+                  </radialGradient>
+                  <filter id="cb-oil-grain">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+                    <feColorMatrix type="saturate" values="0" />
+                    <feComponentTransfer><feFuncA type="linear" slope="0.065" /></feComponentTransfer>
+                  </filter>
+                </defs>
 
-                  <line x1="-26" y1="-64" x2="-17" y2="-43" stroke-width="0.6" opacity="0.5" />
-                  <line x1="26" y1="-64" x2="17" y2="-43" stroke-width="0.6" opacity="0.5" />
-                  <line x1="-26" y1="64" x2="-17" y2="43" stroke-width="0.6" opacity="0.5" />
-                  <line x1="26" y1="64" x2="17" y2="43" stroke-width="0.6" opacity="0.5" />
+                <rect width="240" height="416" fill="url(#cb-sky)" />
 
-                  <line x1="-64" y1="-26" x2="-43" y2="-17" stroke-width="0.6" opacity="0.5" />
-                  <line x1="64" y1="-26" x2="43" y2="-17" stroke-width="0.6" opacity="0.5" />
-                  <line x1="-64" y1="26" x2="-43" y2="17" stroke-width="0.6" opacity="0.5" />
-                  <line x1="64" y1="26" x2="43" y2="17" stroke-width="0.6" opacity="0.5" />
+                <!-- Top painterly cloud mass with gold etched edges -->
+                <path d="M0 0 L152 0 Q144 26 118 32 Q98 54 64 46 Q42 74 14 68 L0 74 Z" fill="url(#cb-cloud-cool)" opacity="0.9" />
+                <path d="M168 0 L240 0 L240 44 Q212 40 198 22 Q178 26 168 0 Z" fill="url(#cb-cloud-cool)" opacity="0.72" />
+                <path d="M2 70 Q24 62 42 46 Q68 50 94 34 Q122 36 144 10" fill="none" stroke="#E8C587" stroke-width="0.85" opacity="0.72" />
+
+                <!-- Mid-right billowing cloud behind ribbon -->
+                <path d="M240 166 Q204 162 182 186 Q156 184 144 208 Q116 210 102 234 Q138 256 186 246 Q216 254 240 244 Z" fill="url(#cb-cloud-warm)" opacity="0.82" />
+                <path d="M238 168 Q206 164 184 188 Q158 186 144 208" fill="none" stroke="#F0D298" stroke-width="0.9" opacity="0.78" />
+
+                <!-- Bottom billowing horizon clouds -->
+                <path d="M0 330 Q26 306 58 322 Q86 292 126 312 Q162 276 206 298 Q226 286 240 296 L240 416 L0 416 Z" fill="url(#cb-cloud-warm)" opacity="0.94" />
+                <path d="M0 374 Q42 346 86 364 Q128 334 176 356 Q210 344 240 364 L240 416 L0 416 Z" fill="#2A475A" opacity="0.78" />
+                <path d="M4 332 Q28 308 58 324 Q88 294 126 314 Q162 278 206 300 Q226 288 238 298" fill="none" stroke="#F4DA9F" stroke-width="1" opacity="0.85" />
+
+                <!-- Upper-right secondary small sun -->
+                <g transform="translate(194 42)">
+                  <g stroke="#E8C587" stroke-linecap="round" opacity="0.86">
+                    <line x1="0" y1="-28" x2="0" y2="28" stroke-width="0.8" />
+                    <line x1="-28" y1="0" x2="28" y2="0" stroke-width="0.8" />
+                    <line x1="-20" y1="-20" x2="20" y2="20" stroke-width="0.7" />
+                    <line x1="20" y1="-20" x2="-20" y2="20" stroke-width="0.7" />
+                    <line x1="-10" y1="-24" x2="10" y2="24" stroke-width="0.5" />
+                    <line x1="10" y1="-24" x2="-10" y2="24" stroke-width="0.5" />
+                  </g>
+                  <circle cx="0" cy="0" r="6.5" fill="url(#cb-sun-orb)" stroke="#8A6127" stroke-width="0.6" />
                 </g>
 
-                <!-- Diamond Lattice & Rings -->
-                <polygon points="0,-54 54,0 0,54 -54,0" fill="none" stroke="#E4C385" stroke-width="0.8" opacity="0.62" />
-                <circle cx="0" cy="0" r="38" fill="#0E1D2A" stroke="#E4C385" stroke-width="1.1" />
-                <circle cx="0" cy="0" r="31" fill="none" stroke="#C59E59" stroke-width="0.6" stroke-dasharray="2 2.5" />
+                <!-- Hero Radiant Sunburst Orb -->
+                <g transform="translate(166 116)">
+                  <g stroke="#ECC987" stroke-linecap="round" opacity="0.9">
+                    <line x1="0" y1="-58" x2="0" y2="-13" stroke-width="1" />
+                    <line x1="0" y1="13" x2="0" y2="56" stroke-width="1" />
+                    <line x1="-58" y1="0" x2="-13" y2="0" stroke-width="1" />
+                    <line x1="13" y1="0" x2="56" y2="0" stroke-width="1" />
+                    <line x1="-42" y1="-42" x2="-10" y2="-10" stroke-width="0.9" />
+                    <line x1="42" y1="-42" x2="10" y2="-10" stroke-width="0.9" />
+                    <line x1="-42" y1="42" x2="-10" y2="10" stroke-width="0.9" />
+                    <line x1="42" y1="42" x2="10" y2="10" stroke-width="0.9" />
+                    <line x1="-22" y1="-52" x2="-6" y2="-12" stroke-width="0.65" />
+                    <line x1="22" y1="-52" x2="6" y2="-12" stroke-width="0.65" />
+                    <line x1="-22" y1="52" x2="-6" y2="12" stroke-width="0.65" />
+                    <line x1="22" y1="52" x2="6" y2="12" stroke-width="0.65" />
+                    <line x1="-52" y1="-22" x2="-12" y2="-6" stroke-width="0.65" />
+                    <line x1="52" y1="-22" x2="12" y2="-6" stroke-width="0.65" />
+                    <line x1="-52" y1="22" x2="-12" y2="6" stroke-width="0.65" />
+                    <line x1="52" y1="22" x2="12" y2="6" stroke-width="0.65" />
+                  </g>
+                  <circle cx="0" cy="0" r="10.5" fill="url(#cb-sun-orb)" stroke="#8A6127" stroke-width="0.7" />
+                </g>
 
-                <!-- Inner Crescent & Star -->
-                <path d="M-4 -16 A16 16 0 1 0 -4 16 A12 16 0 1 1 -4 -16 Z" fill="#E4C385" opacity="0.92" />
-                <path d="M10 -8 L12 -2 L18 0 L12 2 L10 8 L8 2 L2 0 L8 -2 Z" fill="#F6F2E9" />
-              </g>
+                <!-- Scattered 6-point & pinpoint celestial stars -->
+                <g fill="#E8C587" stroke="#E8C587" stroke-linecap="round">
+                  <g stroke-width="0.8">
+                    <path d="M44 102 L44 114 M38 108 L50 108 M40 104 L48 112 M48 104 L40 112" />
+                    <path d="M88 76 L88 86 M83 81 L93 81 M84.5 77.5 L91.5 84.5 M91.5 77.5 L84.5 84.5" />
+                    <path d="M62 152 L62 162 M57 157 L67 157 M58.5 153.5 L65.5 160.5 M65.5 153.5 L58.5 160.5" />
+                    <path d="M48 258 L48 270 M42 264 L54 264 M44 260 L52 268 M52 260 L44 268" />
+                    <path d="M104 274 L104 284 M99 279 L109 279 M100.5 275.5 L107.5 282.5 M107.5 275.5 L100.5 282.5" />
+                    <path d="M188 270 L188 280 M183 275 L193 275 M184.5 271.5 L191.5 278.5 M191.5 271.5 L184.5 278.5" />
+                  </g>
+                  <circle cx="28" cy="134" r="1.4" stroke="none" />
+                  <circle cx="78" cy="126" r="1.1" stroke="none" />
+                  <circle cx="104" cy="154" r="1.5" stroke="none" />
+                  <circle cx="34" cy="212" r="1.3" stroke="none" />
+                  <circle cx="80" cy="240" r="1.2" stroke="none" />
+                  <circle cx="152" cy="260" r="1.4" stroke="none" />
+                  <circle cx="212" cy="152" r="1.2" stroke="none" />
+                  <circle cx="150" cy="36" r="1.3" stroke="none" />
+                  <circle cx="28" cy="292" r="1.2" stroke="none" />
+                  <circle cx="216" cy="296" r="1.1" stroke="none" />
+                </g>
 
-              <!-- Constellation Star Field -->
-              <g fill="#E4C385" opacity="0.7">
-                <circle cx="56" cy="116" r="1.3" />
-                <circle cx="184" cy="116" r="1.3" />
-                <circle cx="48" cy="162" r="1" />
-                <circle cx="192" cy="162" r="1" />
-                <circle cx="48" cy="254" r="1" />
-                <circle cx="192" cy="254" r="1" />
-                <circle cx="56" cy="300" r="1.3" />
-                <circle cx="184" cy="300" r="1.3" />
-              </g>
-            </svg>
-          </div>
-          <div class="card-face card-face-front">
-            <img id="flip-front-img" src="" alt="" />
+                <!-- Vintage Parchment Plaque Banner -->
+                <g transform="translate(36 190)">
+                  <rect x="0" y="0" width="168" height="28" rx="3" fill="#EFE6D4" stroke="#B68E4E" stroke-width="1.2" />
+                  <rect x="3" y="3" width="162" height="22" rx="2" fill="none" stroke="#8C6D3B" stroke-width="0.5" opacity="0.55" />
+                  <text x="84" y="18.5" text-anchor="middle" fill="#182633" font-family="'Playfair Display', Georgia, serif" font-size="11" font-weight="600" letter-spacing="2.2">CELESTIAL RITUAL</text>
+                </g>
+
+                <!-- Botanical & Gold Hairline Double Border -->
+                <rect x="8" y="8" width="224" height="400" rx="6" fill="none" stroke="#E8C587" stroke-width="1.2" opacity="0.92" />
+                <rect x="13" y="13" width="214" height="390" rx="4" fill="none" stroke="#C59E59" stroke-width="0.65" opacity="0.68" />
+                <!-- Delicate botanical leaf ticks along frame corners -->
+                <g stroke="#E8C587" fill="none" stroke-width="0.8" opacity="0.82">
+                  <path d="M13 42 Q19 36 13 30 Q7 36 13 42 Z" />
+                  <path d="M227 42 Q233 36 227 30 Q221 36 227 42 Z" />
+                  <path d="M13 386 Q19 380 13 374 Q7 380 13 386 Z" />
+                  <path d="M227 386 Q233 380 227 374 Q221 380 227 386 Z" />
+                </g>
+
+                <rect width="240" height="416" filter="url(#cb-oil-grain)" />
+              </svg>
+            </div>
+            <div class="card-face card-face-front">
+              <img id="flip-front-img" src="" alt="" />
+            </div>
           </div>
         </div>
+
+        <p id="predraw-caption" class="predraw-caption">
+          Take one slow breath, hold an honest question in mind, and draw today's reflection.
+        </p>
+
+        <button id="draw-btn" type="button" class="btn btn-primary">
+          Draw Today's Card
+        </button>
+      </section>
+
+      <!-- Revealed Reading View -->
+      <section id="revealed-stage" class="revealed-stage hidden" aria-live="polite">
+        <div class="art-column">
+          <div class="revealed-art-scene">
+            <div id="revealed-art" class="revealed-art">
+              <img id="card-img" src="" alt="" />
+            </div>
+          </div>
+          <div id="card-meta-sub" class="card-meta-sub">---</div>
+        </div>
+
+        <div class="editorial-column">
+          <div class="title-row">
+            <h1 id="card-title" class="card-title">---</h1>
+            <span id="orient-badge" class="orient-badge">Upright</span>
+          </div>
+
+          <div id="keywords-row" class="keywords-row"></div>
+
+          <blockquote id="message-quote" class="message-quote">---</blockquote>
+
+          <div class="cue-grid">
+            <div class="cue-box">
+              <div class="cue-label">Today's Ritual</div>
+              <p id="advice-text" class="cue-text">---</p>
+            </div>
+            <div class="cue-box">
+              <div class="cue-label">Journal Prompt</div>
+              <p id="prompt-text" class="cue-text">---</p>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button id="copy-btn" type="button" class="btn btn-primary">Copy for Journal</button>
+            <button id="redraw-btn" type="button" class="btn btn-ghost">Pull Clarifier / Redraw</button>
+            <span id="status-note" class="status-note"></span>
+          </div>
+        </div>
+      </section>
+
+      <div id="error-box" class="error-box" style="display:none;">
+        Unable to load the 78-card deck right now. Please refresh.
       </div>
-
-      <p id="predraw-caption" class="predraw-caption">
-        Take one slow breath, hold an honest question in mind, and draw today's reflection.
-      </p>
-
-      <button id="draw-btn" type="button" class="btn btn-primary">
-        Draw Today's Card
-      </button>
-    </section>
-
-    <!-- Revealed Reading View -->
-    <section id="revealed-stage" class="revealed-stage hidden" aria-live="polite">
-      <div class="art-column">
-        <div class="revealed-art-scene">
-          <div id="revealed-art" class="revealed-art">
-            <img id="card-img" src="" alt="" />
-          </div>
-        </div>
-        <div id="card-meta-sub" class="card-meta-sub">---</div>
-      </div>
-
-      <div class="editorial-column">
-        <div class="title-row">
-          <h1 id="card-title" class="card-title">---</h1>
-          <span id="orient-badge" class="orient-badge">Upright</span>
-        </div>
-
-        <div id="keywords-row" class="keywords-row"></div>
-
-        <blockquote id="message-quote" class="message-quote">---</blockquote>
-
-        <div class="cue-grid">
-          <div class="cue-box">
-            <div class="cue-label">Today's Ritual</div>
-            <p id="advice-text" class="cue-text">---</p>
-          </div>
-          <div class="cue-box">
-            <div class="cue-label">Journal Prompt</div>
-            <p id="prompt-text" class="cue-text">---</p>
-          </div>
-        </div>
-
-        <div class="actions-row">
-          <button id="copy-btn" type="button" class="btn btn-primary">Copy for Journal</button>
-          <button id="redraw-btn" type="button" class="btn btn-ghost">Pull Clarifier / Redraw</button>
-          <span id="status-note" class="status-note"></span>
-        </div>
-      </div>
-    </section>
-
-    <div id="error-box" class="error-box" style="display:none;">
-      Unable to load the 78-card deck right now. Please refresh.
     </div>
   </main>
 
@@ -730,21 +843,14 @@
       let deckCards = [];
       let currentReading = null;
       let isClarifier = false;
+      let isDrawing = false;
 
       function readVariantHistory() {
-        try {
-          return JSON.parse(localStorage.getItem(VARIANT_HISTORY_KEY) || '{}');
-        } catch {
-          return {};
-        }
+        try { return JSON.parse(localStorage.getItem(VARIANT_HISTORY_KEY) || '{}'); } catch { return {}; }
       }
 
       function writeVariantHistory(hist) {
-        try {
-          localStorage.setItem(VARIANT_HISTORY_KEY, JSON.stringify(hist));
-        } catch {
-          // ignore storage quota errors inside sandboxed iframes
-        }
+        try { localStorage.setItem(VARIANT_HISTORY_KEY, JSON.stringify(hist)); } catch {}
       }
 
       function pickNonRepeatingIndex(length, lastIdx) {
@@ -785,14 +891,7 @@
         hist[histKey] = { m: msgIdx, a: advIdx, p: prmIdx };
         writeVariantHistory(hist);
 
-        return {
-          cardId: card.id,
-          orientation,
-          msgIdx,
-          advIdx,
-          prmIdx,
-          dateKey: todayKey
-        };
+        return { cardId: card.id, orientation, msgIdx, advIdx, prmIdx, dateKey: todayKey };
       }
 
       function renderReading(reading, animateSwitch = false) {
@@ -810,10 +909,8 @@
           imgEl.alt = `${card.name} (${isRev ? 'Reversed' : 'Upright'})`;
           imgEl.classList.toggle('is-reversed-art', isRev);
 
-          const displayTitle = card.arcana === 'Major Arcana'
-            ? `${card.numeral} · ${card.name}`
-            : card.name;
-          document.getElementById('card-title').textContent = displayTitle;
+          document.getElementById('card-title').textContent =
+            card.arcana === 'Major Arcana' ? `${card.numeral} · ${card.name}` : card.name;
 
           const badge = document.getElementById('orient-badge');
           badge.textContent = isRev ? 'Reversed' : 'Upright';
@@ -831,13 +928,9 @@
             kwRow.appendChild(span);
           });
 
-          const msg = state.messages[reading.msgIdx % state.messages.length];
-          const adv = state.advices[reading.advIdx % state.advices.length];
-          const prm = state.prompts[reading.prmIdx % state.prompts.length];
-
-          document.getElementById('message-quote').textContent = msg;
-          document.getElementById('advice-text').textContent = adv;
-          document.getElementById('prompt-text').textContent = prm;
+          document.getElementById('message-quote').textContent = state.messages[reading.msgIdx % state.messages.length];
+          document.getElementById('advice-text').textContent = state.advices[reading.advIdx % state.advices.length];
+          document.getElementById('prompt-text').textContent = state.prompts[reading.prmIdx % state.prompts.length];
 
           const noteEl = document.getElementById('status-note');
           if (isClarifier) {
@@ -861,15 +954,23 @@
       function showRevealedStage() {
         document.getElementById('predraw-stage').classList.add('hidden');
         document.getElementById('revealed-stage').classList.remove('hidden');
+        document.getElementById('back-btn').classList.remove('hidden');
+      }
+
+      function returnToInitialFrame() {
+        isDrawing = false;
+        isClarifier = false;
+        currentReading = null;
+        try { localStorage.removeItem(DAILY_STORAGE_KEY); } catch {}
+        document.getElementById('flip-card').classList.remove('is-flipped');
+        document.getElementById('revealed-stage').classList.add('hidden');
+        document.getElementById('back-btn').classList.add('hidden');
+        document.getElementById('predraw-stage').classList.remove('hidden');
       }
 
       function saveDailyReading(reading) {
         if (lockMode !== 'daily') return;
-        try {
-          localStorage.setItem(DAILY_STORAGE_KEY, JSON.stringify(reading));
-        } catch {
-          // ignore
-        }
+        try { localStorage.setItem(DAILY_STORAGE_KEY, JSON.stringify(reading)); } catch {}
       }
 
       function loadDailyReading() {
@@ -878,9 +979,7 @@
           const raw = localStorage.getItem(DAILY_STORAGE_KEY);
           if (!raw) return null;
           const parsed = JSON.parse(raw);
-          if (parsed && parsed.dateKey === todayKey && typeof parsed.cardId === 'number') {
-            return parsed;
-          }
+          if (parsed && parsed.dateKey === todayKey && typeof parsed.cardId === 'number') return parsed;
           return null;
         } catch {
           return null;
@@ -890,11 +989,8 @@
       function copyText(text, btn, defaultLabel) {
         function confirmCopied() {
           btn.textContent = 'Copied for Journal ✓';
-          setTimeout(() => {
-            btn.textContent = defaultLabel;
-          }, 2000);
+          setTimeout(() => { btn.textContent = defaultLabel; }, 2000);
         }
-
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(confirmCopied).catch(() => fallbackCopy(text, confirmCopied));
         } else {
@@ -910,11 +1006,7 @@
         document.body.appendChild(ta);
         ta.focus();
         ta.select();
-        try {
-          document.execCommand('copy');
-        } catch {
-          // ignore
-        }
+        try { document.execCommand('copy'); } catch {}
         document.body.removeChild(ta);
         done();
       }
@@ -933,8 +1025,7 @@
         frontImg.alt = card.name;
         frontImg.classList.toggle('is-reversed-art', reading.orientation === 'reversed');
 
-        const flipCard = document.getElementById('flip-card');
-        flipCard.classList.add('is-flipped');
+        document.getElementById('flip-card').classList.add('is-flipped');
 
         setTimeout(() => {
           renderReading(reading, false);
@@ -958,25 +1049,22 @@
             const forient = (previewOrientParam === 'upright' || previewOrientParam === 'reversed')
               ? previewOrientParam
               : 'upright';
-            const r = buildReading(deckCards, fid, forient);
-            renderReading(r, false);
+            renderReading(buildReading(deckCards, fid, forient), false);
             showRevealedStage();
-            return;
-          }
-
-          const existing = loadDailyReading();
-          if (existing) {
-            renderReading(existing, false);
-            showRevealedStage();
+          } else {
+            const existing = loadDailyReading();
+            if (existing) {
+              renderReading(existing, false);
+              showRevealedStage();
+            }
           }
 
           const drawBtn = document.getElementById('draw-btn');
           const flipScene = document.getElementById('flip-scene');
-          let drawing = false;
 
           function handleDraw() {
-            if (drawing) return;
-            drawing = true;
+            if (isDrawing) return;
+            isDrawing = true;
             triggerInitialDraw();
           }
 
@@ -989,10 +1077,11 @@
             }
           });
 
+          document.getElementById('back-btn').addEventListener('click', returnToInitialFrame);
+
           document.getElementById('redraw-btn').addEventListener('click', () => {
             isClarifier = true;
-            const next = buildReading(pool);
-            renderReading(next, true);
+            renderReading(buildReading(pool), true);
           });
 
           const copyBtn = document.getElementById('copy-btn');

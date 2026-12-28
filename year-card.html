@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Personal Year Card — Celestial Ritual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    :root[data-theme="celestial"] {
+      --card-bg: #0A1824;
+      --card-bg-mid: #102435;
+      --panel-bg: rgba(11, 25, 38, 0.82);
+      --text-primary: #F6F2E9;
+      --text-accent: #E8C587;
+      --text-muted: #98B0C2;
+      --border-outer: rgba(232, 197, 135, 0.52);
+      --border-inner: rgba(232, 197, 135, 0.22);
+      --input-bg: rgba(14, 30, 44, 0.9);
+      --input-border: rgba(232, 197, 135, 0.36);
+      --pill-bg: rgba(14, 30, 44, 0.88);
+      --pill-border: rgba(232, 197, 135, 0.34);
+      --plaque-bg: #EFE6D4;
+      --plaque-text: #182633;
+      --plaque-border: #B68E4E;
+      --btn-primary-bg: #E8C587;
+      --btn-primary-text: #0A1824;
+      --btn-ghost-bg: rgba(14, 30, 44, 0.84);
+      --btn-ghost-text: #F6F2E9;
+      --btn-ghost-border: rgba(232, 197, 135, 0.38);
+      --art-frame-bg: #F6F2E9;
+      --art-frame-border: rgba(232, 197, 135, 0.58);
+      --input-scheme: dark;
+      --sky-opacity: 0.72;
+    }
+
+    :root[data-theme="parchment"] {
+      --card-bg: #F6F2E9;
+      --card-bg-mid: #EDE5D4;
+      --panel-bg: rgba(246, 242, 233, 0.88);
+      --text-primary: #182633;
+      --text-accent: #8E6829;
+      --text-muted: #5A6B78;
+      --border-outer: rgba(184, 146, 78, 0.62);
+      --border-inner: rgba(184, 146, 78, 0.25);
+      --input-bg: #FBF9F4;
+      --input-border: rgba(184, 146, 78, 0.48);
+      --pill-bg: rgba(239, 233, 220, 0.92);
+      --pill-border: rgba(184, 146, 78, 0.42);
+      --plaque-bg: #182633;
+      --plaque-text: #F6F2E9;
+      --plaque-border: #C59E59;
+      --btn-primary-bg: #182633;
+      --btn-primary-text: #F6F2E9;
+      --btn-ghost-bg: rgba(246, 242, 233, 0.92);
+      --btn-ghost-text: #182633;
+      --btn-ghost-border: rgba(24, 38, 51, 0.28);
+      --art-frame-bg: #F6F2E9;
+      --art-frame-border: rgba(184, 146, 78, 0.62);
+      --input-scheme: light;
+      --sky-opacity: 0.14;
+    }
+
+    :root[data-theme="monochrome"] {
+      --card-bg: #F5F5F5;
+      --card-bg-mid: #EAEAEA;
+      --panel-bg: rgba(235, 235, 235, 0.85);
+      --text-primary: #222222;
+      --text-accent: #222222;
+      --text-muted: #666666;
+      --border-outer: #DCDCDC;
+      --border-inner: rgba(0, 0, 0, 0.08);
+      --input-bg: #FFFFFF;
+      --input-border: #CCCCCC;
+      --pill-bg: #EAEAEA;
+      --pill-border: #D2D2D2;
+      --plaque-bg: #222222;
+      --plaque-text: #F5F5F5;
+      --plaque-border: #444444;
+      --btn-primary-bg: #222222;
+      --btn-primary-text: #F5F5F5;
+      --btn-ghost-bg: #F5F5F5;
+      --btn-ghost-text: #222222;
+      --btn-ghost-border: #CCCCCC;
+      --art-frame-bg: #F6F2E9;
+      --art-frame-border: #D5D5D5;
+      --input-scheme: light;
+      --sky-opacity: 0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root[data-theme="monochrome"] {
+        --card-bg: #202124;
+        --card-bg-mid: #2A2B2F;
+        --panel-bg: rgba(42, 43, 47, 0.85);
+        --text-primary: #F2F2F2;
+        --text-accent: #F2F2F2;
+        --text-muted: #A3A3A3;
+        --border-outer: #3E4045;
+        --border-inner: rgba(255, 255, 255, 0.1);
+        --input-bg: #2B2D31;
+        --input-border: #4A4D53;
+        --pill-bg: #2B2D31;
+        --pill-border: #44474D;
+        --plaque-bg: #F2F2F2;
+        --plaque-text: #202124;
+        --plaque-border: #888888;
+        --btn-primary-bg: #F2F2F2;
+        --btn-primary-text: #202124;
+        --btn-ghost-bg: #2A2B2F;
+        --btn-ghost-text: #F2F2F2;
+        --btn-ghost-border: #4B4E54;
+        --art-frame-bg: #F6F2E9;
+        --art-frame-border: #484A50;
+        --input-scheme: dark;
+        --sky-opacity: 0;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: transparent !important;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .year-shell {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      background: radial-gradient(circle at 74% 18%, var(--card-bg-mid) 0%, var(--card-bg) 78%);
+      border: 1px solid var(--border-outer);
+      border-radius: 14px;
+      box-shadow: none !important;
+      padding: 15px 20px;
+      overflow: hidden;
+    }
+
+    .year-shell::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid var(--border-inner);
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .sky-backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: var(--sky-opacity);
+      z-index: 0;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-inner);
+      margin-bottom: 13px;
+    }
+
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .header-eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .back-btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-accent);
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      border-radius: 999px;
+      padding: 2px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .back-btn:hover { border-color: var(--text-accent); }
+    .back-btn.hidden { display: none; }
+
+    .eyebrow {
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--text-accent);
+    }
+
+    .widget-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .field-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      padding: 5px 10px;
+    }
+
+    .field-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    input[type="date"] {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: 'Poppins', sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      color-scheme: var(--input-scheme);
+      cursor: pointer;
+    }
+
+    .year-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      padding: 3px 4px;
+    }
+
+    .year-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .year-btn:hover { background: var(--pill-bg); }
+
+    .year-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      min-width: 72px;
+      text-align: center;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-state.hidden,
+    .results-wrap.hidden {
+      display: none;
+    }
+
+    .empty-plaque {
+      background: var(--plaque-bg);
+      color: var(--plaque-text);
+      border: 1px solid var(--plaque-border);
+      border-radius: 4px;
+      padding: 4px 16px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .empty-quote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 15.5px;
+      color: var(--text-primary);
+      max-width: 470px;
+      line-height: 1.5;
+    }
+
+    .empty-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      max-width: 460px;
+      line-height: 1.55;
+    }
+
+    /* Results Two-Column Year Layout */
+    .year-layout {
+      display: grid;
+      grid-template-columns: 196px 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+
+    .year-art-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .year-plaque {
+      width: 100%;
+      text-align: center;
+      background: var(--plaque-bg);
+      color: var(--plaque-text);
+      border: 1px solid var(--plaque-border);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.1px;
+    }
+
+    .card-thumb {
+      width: 180px;
+      height: 312px;
+      background: var(--art-frame-bg);
+      border: 1px solid var(--art-frame-border);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .card-sub-meta {
+      font-size: 9.5px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .year-timeline {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .timeline-pill {
+      width: 100%;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .timeline-pill.active {
+      border-color: var(--text-accent);
+      color: var(--text-accent);
+      font-weight: 600;
+    }
+
+    .year-detail-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .y-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .y-card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--text-accent);
+      line-height: 1.15;
+    }
+
+    .y-theme-line {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .detail-box {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-inner);
+      border-radius: 9px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .d-heading {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      color: var(--text-accent);
+    }
+
+    .d-body {
+      font-size: 11px;
+      line-height: 1.48;
+      color: var(--text-primary);
+    }
+
+    .two-col-mini {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .three-col-cues {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .prompt-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    .prompt-list li::before {
+      content: "✦ ";
+      color: var(--text-accent);
+      font-size: 9px;
+    }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: 8px;
+      padding: 8px 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: none !important;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: 1px solid transparent;
+      font-weight: 600;
+    }
+
+    .btn-ghost {
+      background: var(--btn-ghost-bg);
+      color: var(--btn-ghost-text);
+      border: 1px solid var(--btn-ghost-border);
+    }
+
+    .formula-pill {
+      margin-left: auto;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 720px) {
+      .year-shell { max-width: 440px; padding: 14px; }
+      .top-bar { flex-direction: column; align-items: stretch; }
+      .controls-bar { justify-content: space-between; }
+      .year-layout { grid-template-columns: 1fr; gap: 14px; }
+      .card-thumb { width: 152px; height: 263px; }
+      .two-col-mini, .three-col-cues { grid-template-columns: 1fr; }
+      .actions-row .btn { flex: 1 1 auto; }
+      .formula-pill { width: 100%; text-align: center; margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="year-shell" aria-label="Personal Year Tarot Card Calculator">
+    <svg class="sky-backdrop" viewBox="0 0 860 660" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="oil-grain-year">
+          <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+          <feComponentTransfer><feFuncA type="linear" slope="0.06" /></feComponentTransfer>
+        </filter>
+        <linearGradient id="cloud-lit-y" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#E8C587" stop-opacity="0.62" />
+          <stop offset="38%" stop-color="#45667B" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#193042" stop-opacity="0.88" />
+        </linearGradient>
+        <linearGradient id="cloud-top-y" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#E8C587" stop-opacity="0.42" />
+          <stop offset="45%" stop-color="#355367" stop-opacity="0.62" />
+          <stop offset="100%" stop-color="#142736" stop-opacity="0.85" />
+        </linearGradient>
+      </defs>
+
+      <path d="M-20 -10 L880 -10 L880 84 Q810 46 742 74 Q672 34 598 72 Q522 44 446 66 Q364 36 282 70 Q200 28 124 68 Q54 34 -20 76 Z" fill="url(#cloud-top-y)" opacity="0.52" />
+      <path d="M-20 74 Q54 32 124 66 Q200 26 282 68 Q364 34 446 64 Q522 42 598 70 Q672 32 742 72 Q810 44 880 82" fill="none" stroke="#E8C587" stroke-width="0.75" opacity="0.32" />
+
+      <path d="M-20 675 L-20 584 Q66 532 146 572 Q226 520 310 572 Q396 544 478 584 Q562 536 648 576 Q726 522 804 564 Q842 544 880 572 L880 675 Z" fill="url(#cloud-lit-y)" opacity="0.56" />
+      <path d="M-20 584 Q66 532 146 572 Q226 520 310 572 Q396 544 478 584 Q562 536 648 576 Q726 522 804 564 Q842 544 880 572" fill="none" stroke="#E8C587" stroke-width="0.85" opacity="0.40" />
+
+      <g transform="translate(768 128)" stroke="#E8C587" opacity="0.52">
+        <circle cx="0" cy="0" r="15" fill="#E8C587" fill-opacity="0.86" />
+        <line x1="0" y1="-68" x2="0" y2="-22" stroke-width="1" />
+        <line x1="0" y1="22" x2="0" y2="68" stroke-width="1" />
+        <line x1="-68" y1="0" x2="-22" y2="0" stroke-width="1" />
+        <line x1="22" y1="0" x2="68" y2="0" stroke-width="1" />
+        <line x1="-46" y1="-46" x2="-16" y2="-16" stroke-width="0.8" />
+        <line x1="46" y1="-46" x2="16" y2="-16" stroke-width="0.8" />
+        <line x1="-46" y1="46" x2="-16" y2="16" stroke-width="0.8" />
+        <line x1="46" y1="46" x2="16" y2="16" stroke-width="0.8" />
+      </g>
+
+      <g fill="#E8C587" stroke="#E8C587" stroke-width="0.6" opacity="0.66">
+        <path d="M98 156 L98 168 M92 162 L104 162 M94 158 L102 166 M102 158 L94 166" />
+        <path d="M792 312 L792 324 M786 318 L798 318 M788 314 L796 322 M796 314 L788 322" />
+        <path d="M58 430 L58 440 M53 435 L63 435 M54.5 431.5 L61.5 438.5 M61.5 431.5 L54.5 438.5" />
+        <circle cx="152" cy="112" r="1.2" stroke="none" />
+        <circle cx="662" cy="96" r="1.3" stroke="none" />
+        <circle cx="430" cy="72" r="1.1" stroke="none" />
+        <circle cx="822" cy="240" r="1.2" stroke="none" />
+      </g>
+
+      <rect width="860" height="660" filter="url(#oil-grain-year)" />
+    </svg>
+
+    <div class="content-layer">
+      <header class="top-bar">
+        <div class="title-group">
+          <div class="header-eyebrow-row">
+            <button id="back-btn" type="button" class="back-btn hidden" aria-label="Return to initial frame">&larr; Back</button>
+            <span class="eyebrow">Annual Cycle Guide</span>
+          </div>
+          <h1 class="widget-title">Personal Year Card</h1>
+        </div>
+
+        <div class="controls-bar">
+          <label class="field-wrap" for="dob-input">
+            <span class="field-label">Birth Date</span>
+            <input id="dob-input" type="date" min="1920-01-01" max="2026-12-31" />
+          </label>
+
+          <div class="year-switcher" aria-label="Select Personal Year">
+            <button id="year-prev" type="button" class="year-btn" aria-label="Previous year">&lsaquo;</button>
+            <span id="year-display" class="year-label">Year 2027</span>
+            <button id="year-next" type="button" class="year-btn" aria-label="Next year">&rsaquo;</button>
+          </div>
+        </div>
+      </header>
+
+      <section id="empty-state" class="empty-state">
+        <div class="empty-plaque">Yearly Archetype</div>
+        <p class="empty-quote">
+          Enter your birth date above to explore the Major Arcana theme guiding 2026, 2027, 2028, or any year ahead.
+        </p>
+        <p class="empty-sub">
+          Switch effortlessly between past lessons and upcoming seasons, read tailored wellness, relationship, and creative focus notes, and copy your personalized Notion embed link.
+        </p>
+        <button id="sample-btn" type="button" class="btn btn-ghost">Preview Sample Date (May 14, 1996)</button>
+      </section>
+
+      <section id="results-wrap" class="results-wrap hidden" aria-live="polite">
+        <div class="year-layout">
+          <div class="year-art-col">
+            <div id="y-plaque" class="year-plaque">2027 · CYCLE #12</div>
+            <div class="card-thumb"><img id="y-img" src="" alt="" /></div>
+            <div id="y-meta" class="card-sub-meta">---</div>
+            <div id="year-timeline" class="year-timeline"></div>
+          </div>
+
+          <div class="year-detail-col">
+            <div class="y-title-row">
+              <h2 id="y-name" class="y-card-title">---</h2>
+            </div>
+            <p id="y-theme" class="y-theme-line">---</p>
+
+            <div class="detail-box">
+              <div class="d-heading">Year Overview</div>
+              <p id="y-overview" class="d-body">---</p>
+            </div>
+
+            <div class="two-col-mini">
+              <div class="detail-box">
+                <div class="d-heading">Doors Opening</div>
+                <p id="y-opps" class="d-body">---</p>
+              </div>
+              <div class="detail-box">
+                <div class="d-heading">Watch-Outs &amp; Balance</div>
+                <p id="y-challenges" class="d-body">---</p>
+              </div>
+            </div>
+
+            <div class="three-col-cues">
+              <div class="detail-box">
+                <div class="d-heading">Wellness</div>
+                <p id="y-wellness" class="d-body">---</p>
+              </div>
+              <div class="detail-box">
+                <div class="d-heading">Love &amp; Bonds</div>
+                <p id="y-love" class="d-body">---</p>
+              </div>
+              <div class="detail-box">
+                <div class="d-heading">Work &amp; Craft</div>
+                <p id="y-career" class="d-body">---</p>
+              </div>
+            </div>
+
+            <div class="detail-box">
+              <div class="d-heading">Annual Ritual &amp; Journal Prompts</div>
+              <p id="y-ritual" class="d-body">---</p>
+              <ul id="y-prompts" class="prompt-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button id="copy-url-btn" type="button" class="btn btn-primary">Copy Personalized Year URL</button>
+          <button id="copy-notes-btn" type="button" class="btn btn-ghost">Copy Year Notes</button>
+          <span id="formula-pill" class="formula-pill">---</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const rawTheme = (params.get('theme') || 'celestial').trim().toLowerCase();
+      const theme = ['celestial', 'parchment', 'monochrome'].includes(rawTheme) ? rawTheme : 'celestial';
+      document.documentElement.dataset.theme = theme;
+
+      const STORAGE_KEY = 'sr_year_card_only_v1';
+      const now = new Date();
+      const defaultYear = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
+
+      const yearParam = parseInt((params.get('year') || '').trim(), 10);
+      let selectedYear = Number.isInteger(yearParam) && yearParam >= 1950 && yearParam <= 2100
+        ? yearParam
+        : defaultYear;
+
+      let selectedDob = '';
+      const dobParam = (params.get('dob') || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dobParam)) {
+        selectedDob = dobParam;
+      } else {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          if (saved.dob && /^\d{4}-\d{2}-\d{2}$/.test(saved.dob)) {
+            selectedDob = saved.dob;
+          }
+          if (!yearParam && Number.isInteger(saved.year)) {
+            selectedYear = saved.year;
+          }
+        } catch {}
+      }
+
+      let majorCards = [];
+
+      function digitSum(n) {
+        return String(n).split('').reduce((acc, ch) => acc + Number(ch), 0);
+      }
+
+      function computeYearCard(dobStr, year) {
+        const [, mmStr, ddStr] = dobStr.split('-');
+        const mm = parseInt(mmStr, 10);
+        const dd = parseInt(ddStr, 10);
+        let ySum = mm + dd + year;
+        while (ySum > 22) ySum = digitSum(ySum);
+        return { yearNum: ySum, yearCardId: ySum === 22 ? 0 : ySum };
+      }
+
+      function formatCardTitle(card) {
+        return `${card.numeral} · ${card.name}`;
+      }
+
+      function copyWithFeedback(text, btn, defaultLabel, successLabel) {
+        function done() {
+          btn.textContent = successLabel;
+          setTimeout(() => { btn.textContent = defaultLabel; }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, done) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch {}
+        document.body.removeChild(ta);
+        done();
+      }
+
+      function render() {
+        document.getElementById('year-display').textContent = `Year ${selectedYear}`;
+        const dobInput = document.getElementById('dob-input');
+        dobInput.value = selectedDob || '';
+
+        const emptyEl = document.getElementById('empty-state');
+        const resultsEl = document.getElementById('results-wrap');
+        const backBtn = document.getElementById('back-btn');
+
+        if (!selectedDob || !/^\d{4}-\d{2}-\d{2}$/.test(selectedDob) || majorCards.length < 22) {
+          emptyEl.classList.remove('hidden');
+          resultsEl.classList.add('hidden');
+          backBtn.classList.add('hidden');
+          return;
+        }
+
+        const yr = computeYearCard(selectedDob, selectedYear);
+        const yCard = majorCards.find(c => c.id === yr.yearCardId);
+        if (!yCard) return;
+
+        emptyEl.classList.add('hidden');
+        resultsEl.classList.remove('hidden');
+        backBtn.classList.remove('hidden');
+
+        const arch = yCard.archetype_profile;
+        document.getElementById('y-plaque').textContent =
+          `${selectedYear} · CYCLE #${yr.yearNum === 22 ? '22 / 0' : yr.yearNum}`;
+        document.getElementById('y-img').src = yCard.image;
+        document.getElementById('y-img').alt = yCard.name;
+        document.getElementById('y-meta').textContent =
+          `${yCard.element} · ${yCard.astrology}`;
+
+        document.getElementById('y-name').textContent = formatCardTitle(yCard);
+        document.getElementById('y-theme').textContent = arch.year_card_theme;
+        document.getElementById('y-overview').textContent = arch.year_overview;
+        document.getElementById('y-opps').textContent = arch.year_opportunities;
+        document.getElementById('y-challenges').textContent = arch.year_challenges;
+        document.getElementById('y-wellness').textContent = arch.year_wellness_focus;
+        document.getElementById('y-love').textContent = arch.year_love_focus;
+        document.getElementById('y-career').textContent = arch.year_career_focus;
+        document.getElementById('y-ritual').textContent = arch.year_card_ritual;
+
+        const promptList = document.getElementById('y-prompts');
+        promptList.innerHTML = '';
+        (arch.year_prompts || []).forEach(q => {
+          const li = document.createElement('li');
+          li.textContent = q;
+          promptList.appendChild(li);
+        });
+
+        // 3-Year Flow Strip
+        const tl = document.getElementById('year-timeline');
+        tl.innerHTML = '';
+        [selectedYear - 1, selectedYear, selectedYear + 1].forEach(y => {
+          const info = computeYearCard(selectedDob, y);
+          const cardObj = majorCards.find(c => c.id === info.yearCardId);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `timeline-pill${y === selectedYear ? ' active' : ''}`;
+          btn.innerHTML = `<span>${y}</span><span>${cardObj.numeral} · ${cardObj.name}</span>`;
+          btn.addEventListener('click', () => {
+            selectedYear = y;
+            render();
+          });
+          tl.appendChild(btn);
+        });
+
+        document.getElementById('formula-pill').textContent =
+          `Birth Date ${selectedDob} · ${selectedYear} Year #${yr.yearNum}`;
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ dob: selectedDob, year: selectedYear }));
+        } catch {}
+      }
+
+      fetch('assets/tarot-deck.json')
+        .then(res => res.json())
+        .then(data => {
+          majorCards = (data.cards || []).filter(c => c.id >= 0 && c.id <= 21);
+
+          const dobInput = document.getElementById('dob-input');
+          dobInput.addEventListener('change', () => {
+            if (/^\d{4}-\d{2}-\d{2}$/.test(dobInput.value)) {
+              selectedDob = dobInput.value;
+              render();
+            }
+          });
+
+          document.getElementById('sample-btn').addEventListener('click', () => {
+            selectedDob = '1996-05-14';
+            render();
+          });
+
+          document.getElementById('back-btn').addEventListener('click', () => {
+            selectedDob = '';
+            try { localStorage.removeItem(STORAGE_KEY); } catch {}
+            render();
+          });
+
+          document.getElementById('year-prev').addEventListener('click', () => {
+            selectedYear = Math.max(1950, selectedYear - 1);
+            render();
+          });
+
+          document.getElementById('year-next').addEventListener('click', () => {
+            selectedYear = Math.min(2100, selectedYear + 1);
+            render();
+          });
+
+          const copyUrlBtn = document.getElementById('copy-url-btn');
+          copyUrlBtn.addEventListener('click', () => {
+            if (!selectedDob) return;
+            const url = `https://widgets.sundayrituall.com/year-card.html?theme=${theme}&dob=${selectedDob}&year=${selectedYear}`;
+            copyWithFeedback(url, copyUrlBtn, 'Copy Personalized Year URL', 'Personalized Year URL Copied ✓');
+          });
+
+          const copyNotesBtn = document.getElementById('copy-notes-btn');
+          copyNotesBtn.addEventListener('click', () => {
+            if (!selectedDob) return;
+            const yr = computeYearCard(selectedDob, selectedYear);
+            const yCard = majorCards.find(c => c.id === yr.yearCardId);
+            const arch = yCard.archetype_profile;
+
+            const lines = [
+              `### ${selectedYear} Personal Year Card: ${formatCardTitle(yCard)} (Birth Date: ${selectedDob})`,
+              `*Theme:* ${arch.year_card_theme}`,
+              `- **Overview:** ${arch.year_overview}`,
+              `- **Opportunities:** ${arch.year_opportunities}`,
+              `- **Watch-Outs:** ${arch.year_challenges}`,
+              `- **Wellness:** ${arch.year_wellness_focus}`,
+              `- **Love & Bonds:** ${arch.year_love_focus}`,
+              `- **Work & Craft:** ${arch.year_career_focus}`,
+              `- **Annual Ritual:** ${arch.year_card_ritual}`
+            ].join('\n');
+
+            copyWithFeedback(lines, copyNotesBtn, 'Copy Year Notes', 'Year Notes Copied ✓');
+          });
+
+          render();
+        });
+    })();
+  </script>
+</body>
+</html>

@@ -11,40 +11,48 @@
   <style>
     :root,
     :root[data-theme="celestial"] {
-      --card-bg: #0E1D2A;
-      --card-bg-elevated: #16293A;
+      --card-bg: #0A1824;
+      --card-bg-mid: #102435;
       --text-primary: #F6F2E9;
-      --text-accent: #E4C385;
-      --text-muted: #8FA6B8;
-      --border-outer: rgba(228, 195, 133, 0.42);
-      --border-inner: rgba(228, 195, 133, 0.16);
-      --pill-bg: rgba(22, 41, 58, 0.9);
-      --pill-border: rgba(228, 195, 133, 0.25);
-      --moon-dark: #142434;
-      --moon-ring: rgba(228, 195, 133, 0.35);
-      --moon-lit: #E4C385;
-      --moon-glow: #F6F2E9;
+      --text-accent: #E8C587;
+      --text-muted: #98B0C2;
+      --border-outer: rgba(232, 197, 135, 0.52);
+      --border-inner: rgba(232, 197, 135, 0.22);
+      --pill-bg: rgba(14, 30, 44, 0.86);
+      --pill-border: rgba(232, 197, 135, 0.34);
+      --plaque-bg: #EFE6D4;
+      --plaque-text: #182633;
+      --plaque-border: #C59E59;
+      --moon-dark: #102232;
+      --moon-ring: rgba(232, 197, 135, 0.45);
+      --moon-lit: #E8C587;
+      --moon-glow: #F9EBCD;
+      --sky-opacity: 0.72;
     }
 
     :root[data-theme="parchment"] {
       --card-bg: #F6F2E9;
-      --card-bg-elevated: #EFE9DC;
+      --card-bg-mid: #EDE5D4;
       --text-primary: #182633;
-      --text-accent: #9F7836;
-      --text-muted: #5C6E7C;
-      --border-outer: rgba(197, 158, 89, 0.55);
-      --border-inner: rgba(197, 158, 89, 0.22);
-      --pill-bg: #EFE9DC;
-      --pill-border: rgba(197, 158, 89, 0.36);
+      --text-accent: #8E6829;
+      --text-muted: #5A6B78;
+      --border-outer: rgba(184, 146, 78, 0.62);
+      --border-inner: rgba(184, 146, 78, 0.25);
+      --pill-bg: rgba(239, 233, 220, 0.9);
+      --pill-border: rgba(184, 146, 78, 0.42);
+      --plaque-bg: #182633;
+      --plaque-text: #F6F2E9;
+      --plaque-border: #C59E59;
       --moon-dark: #D9D0BE;
-      --moon-ring: rgba(159, 120, 54, 0.38);
+      --moon-ring: rgba(142, 104, 41, 0.42);
       --moon-lit: #C59E59;
-      --moon-glow: #E4C385;
+      --moon-glow: #E8C587;
+      --sky-opacity: 0.24;
     }
 
     :root[data-theme="monochrome"] {
       --card-bg: #F5F5F5;
-      --card-bg-elevated: #EBEBEB;
+      --card-bg-mid: #EBEBEB;
       --text-primary: #222222;
       --text-accent: #222222;
       --text-muted: #666666;
@@ -52,16 +60,20 @@
       --border-inner: rgba(0, 0, 0, 0.08);
       --pill-bg: #EAEAEA;
       --pill-border: #D5D5D5;
+      --plaque-bg: #222222;
+      --plaque-text: #F5F5F5;
+      --plaque-border: #444444;
       --moon-dark: #DCDCDC;
       --moon-ring: rgba(34, 34, 34, 0.25);
       --moon-lit: #2E2E2E;
       --moon-glow: #4A4A4A;
+      --sky-opacity: 0;
     }
 
     @media (prefers-color-scheme: dark) {
       :root[data-theme="monochrome"] {
         --card-bg: #202124;
-        --card-bg-elevated: #2A2B2F;
+        --card-bg-mid: #2A2B2F;
         --text-primary: #F2F2F2;
         --text-accent: #F2F2F2;
         --text-muted: #A3A3A3;
@@ -69,18 +81,18 @@
         --border-inner: rgba(255, 255, 255, 0.1);
         --pill-bg: #2B2D31;
         --pill-border: #424449;
+        --plaque-bg: #F2F2F2;
+        --plaque-text: #202124;
+        --plaque-border: #888888;
         --moon-dark: #2C2E33;
         --moon-ring: rgba(242, 242, 242, 0.24);
         --moon-lit: #EAEAEA;
         --moon-glow: #FFFFFF;
+        --sky-opacity: 0;
       }
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
@@ -100,8 +112,7 @@
       position: relative;
       width: 100%;
       max-width: 380px;
-      background: var(--card-bg);
-      background-image: radial-gradient(circle at 50% 24%, var(--card-bg-elevated) 0%, var(--card-bg) 76%);
+      background: radial-gradient(circle at 65% 22%, var(--card-bg-mid) 0%, var(--card-bg) 78%);
       border: 1px solid var(--border-outer);
       border-radius: 14px;
       box-shadow: none !important;
@@ -110,7 +121,8 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 10px;
+      gap: 9px;
+      overflow: hidden;
     }
 
     .moon-card::after {
@@ -120,6 +132,27 @@
       border: 1px solid var(--border-inner);
       border-radius: 10px;
       pointer-events: none;
+      z-index: 3;
+    }
+
+    .sky-backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: var(--sky-opacity);
+      z-index: 0;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
     }
 
     .top-bar {
@@ -127,9 +160,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 500;
-      letter-spacing: 2.2px;
+      letter-spacing: 2.1px;
       text-transform: uppercase;
       color: var(--text-muted);
       padding: 0 2px;
@@ -137,8 +170,8 @@
 
     .moon-stage {
       position: relative;
-      width: 82px;
-      height: 82px;
+      width: 84px;
+      height: 84px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -146,18 +179,22 @@
     }
 
     .moon-svg {
-      width: 82px;
-      height: 82px;
+      width: 84px;
+      height: 84px;
       overflow: visible;
     }
 
-    .phase-title {
+    .phase-plaque {
+      background: var(--plaque-bg);
+      color: var(--plaque-text);
+      border: 1px solid var(--plaque-border);
+      border-radius: 4px;
+      padding: 4px 16px;
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 22px;
-      font-weight: 500;
-      line-height: 1.15;
-      color: var(--text-accent);
-      letter-spacing: 0.2px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      line-height: 1.2;
     }
 
     .metrics-row {
@@ -171,7 +208,7 @@
     .metric-pill {
       font-size: 10px;
       font-weight: 500;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       color: var(--text-primary);
       background: var(--pill-bg);
       border: 1px solid var(--pill-border);
@@ -184,7 +221,7 @@
       font-size: 10.5px;
       font-weight: 500;
       color: var(--text-muted);
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
 
     .countdown-line strong {
@@ -193,10 +230,10 @@
     }
 
     .divider {
-      width: 48px;
+      width: 52px;
       height: 1px;
       background: var(--border-outer);
-      opacity: 0.65;
+      opacity: 0.7;
     }
 
     .ritual-cue {
@@ -210,82 +247,121 @@
     }
 
     @media (max-width: 320px) {
-      .moon-card {
-        padding: 14px 12px;
-        gap: 8px;
-      }
-      .moon-stage, .moon-svg {
-        width: 70px;
-        height: 70px;
-      }
-      .phase-title {
-        font-size: 19px;
-      }
-      .ritual-cue {
-        font-size: 12px;
-      }
+      .moon-card { padding: 14px 12px; }
+      .moon-stage, .moon-svg { width: 70px; height: 70px; }
+      .phase-plaque { font-size: 16px; padding: 3px 12px; }
+      .ritual-cue { font-size: 12px; }
     }
   </style>
 </head>
 <body>
   <main class="moon-card" aria-label="Live Moon Phase Widget">
-    <div class="top-bar">
-      <span>Lunar Cycle</span>
-      <span id="today-label">---</span>
+    <!-- Painterly Oil-Etched Celestial Sky Backdrop -->
+    <svg class="sky-backdrop" viewBox="0 0 380 310" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="oil-grain-moon">
+          <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+          <feComponentTransfer><feFuncA type="linear" slope="0.06" /></feComponentTransfer>
+        </filter>
+        <linearGradient id="cloud-lit-m" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#E8C587" stop-opacity="0.72" />
+          <stop offset="38%" stop-color="#4A6B80" stop-opacity="0.78" />
+          <stop offset="100%" stop-color="#1E3648" stop-opacity="0.92" />
+        </linearGradient>
+        <linearGradient id="cloud-top-m" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#E8C587" stop-opacity="0.45" />
+          <stop offset="45%" stop-color="#355367" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#162A3A" stop-opacity="0.9" />
+        </linearGradient>
+      </defs>
+
+      <!-- Seamless edge-to-edge top & bottom painterly clouds -->
+      <path d="M-20 -10 L400 -10 L400 44 Q354 24 316 42 Q278 16 232 34 Q188 18 142 36 Q94 14 48 34 Q16 22 -20 42 Z" fill="url(#cloud-top-m)" opacity="0.52" />
+      <path d="M-20 40 Q16 20 48 32 Q94 12 142 34 Q188 16 232 32 Q278 14 316 40 Q354 22 400 42" fill="none" stroke="#E8C587" stroke-width="0.7" opacity="0.34" />
+
+      <path d="M-20 325 L-20 268 Q28 242 74 266 Q122 238 176 268 Q226 248 274 266 Q326 238 400 266 L400 325 Z" fill="url(#cloud-lit-m)" opacity="0.58" />
+      <path d="M-20 268 Q28 242 74 266 Q122 238 176 268 Q226 248 274 266 Q326 238 400 266" fill="none" stroke="#E8C587" stroke-width="0.8" opacity="0.42" />
+
+      <!-- Corner sunburst glint upper right -->
+      <g transform="translate(328 52)" stroke="#E8C587" opacity="0.65">
+        <circle cx="0" cy="0" r="8" fill="#E8C587" fill-opacity="0.88" />
+        <line x1="0" y1="-34" x2="0" y2="-12" stroke-width="0.9" />
+        <line x1="0" y1="12" x2="0" y2="34" stroke-width="0.9" />
+        <line x1="-34" y1="0" x2="-12" y2="0" stroke-width="0.9" />
+        <line x1="12" y1="0" x2="34" y2="0" stroke-width="0.9" />
+        <line x1="-22" y1="-22" x2="-9" y2="-9" stroke-width="0.7" />
+        <line x1="22" y1="-22" x2="9" y2="-9" stroke-width="0.7" />
+        <line x1="-22" y1="22" x2="-9" y2="9" stroke-width="0.7" />
+        <line x1="22" y1="22" x2="9" y2="9" stroke-width="0.7" />
+      </g>
+
+      <!-- Scattered etched 6-point stars & starlight specks -->
+      <g fill="#E8C587" stroke="#E8C587" stroke-width="0.6" opacity="0.75">
+        <path d="M44 76 L44 86 M39 81 L49 81 M40.5 77.5 L47.5 84.5 M47.5 77.5 L40.5 84.5" />
+        <path d="M92 54 L92 62 M88 58 L96 58 M89.2 55.2 L94.8 60.8 M94.8 55.2 L89.2 60.8" />
+        <path d="M336 144 L336 154 M331 149 L341 149 M332.5 145.5 L339.5 152.5 M339.5 145.5 L332.5 152.5" />
+        <path d="M52 198 L52 206 M48 202 L56 202 M49.2 199.2 L54.8 204.8 M54.8 199.2 L49.2 204.8" />
+        <circle cx="72" cy="112" r="1.2" stroke="none" />
+        <circle cx="282" cy="94" r="1.3" stroke="none" />
+        <circle cx="312" cy="196" r="1.1" stroke="none" />
+        <circle cx="36" cy="144" r="1" stroke="none" />
+        <circle cx="118" cy="236" r="1.1" stroke="none" />
+        <circle cx="258" cy="230" r="1.2" stroke="none" />
+      </g>
+
+      <rect width="380" height="310" filter="url(#oil-grain-moon)" />
+    </svg>
+
+    <div class="content-layer">
+      <div class="top-bar">
+        <span>Lunar Cycle</span>
+        <span id="today-label">---</span>
+      </div>
+
+      <div class="moon-stage">
+        <svg id="moon-svg" class="moon-svg" viewBox="0 0 100 100" role="img" aria-label="Moon phase illustration">
+          <defs>
+            <clipPath id="moon-disc-clip">
+              <circle cx="50" cy="50" r="35" />
+            </clipPath>
+            <radialGradient id="moon-lit-grad" cx="36%" cy="34%" r="74%">
+              <stop offset="0%" stop-color="var(--moon-glow)" />
+              <stop offset="68%" stop-color="var(--moon-lit)" />
+              <stop offset="100%" stop-color="var(--moon-lit)" stop-opacity="0.92" />
+            </radialGradient>
+          </defs>
+
+          <circle cx="50" cy="50" r="44" fill="none" stroke="var(--moon-ring)" stroke-width="0.8" stroke-dasharray="1.5 3" />
+          <path d="M50 2 L51.4 5.6 L55 7 L51.4 8.4 L50 12 L48.6 8.4 L45 7 L48.6 5.6 Z" fill="var(--text-accent)" opacity="0.85" />
+          <path d="M12 72 L13 74.4 L15.4 75.4 L13 76.4 L12 78.8 L11 76.4 L8.6 75.4 L11 74.4 Z" fill="var(--text-accent)" opacity="0.65" />
+
+          <circle cx="50" cy="50" r="35" fill="var(--moon-dark)" stroke="var(--moon-ring)" stroke-width="1" />
+          <g clip-path="url(#moon-disc-clip)">
+            <path id="moon-lit-path" d="" fill="url(#moon-lit-grad)" />
+            <circle cx="42" cy="40" r="9" fill="none" stroke="var(--moon-dark)" stroke-opacity="0.11" stroke-width="0.8" />
+            <circle cx="59" cy="56" r="12" fill="none" stroke="var(--moon-dark)" stroke-opacity="0.10" stroke-width="0.8" />
+          </g>
+          <circle cx="50" cy="50" r="35" fill="none" stroke="var(--moon-ring)" stroke-width="1" />
+        </svg>
+      </div>
+
+      <h1 id="phase-name" class="phase-plaque">---</h1>
+
+      <div class="metrics-row">
+        <span id="illum-pill" class="metric-pill">--% Illuminated</span>
+        <span id="age-pill" class="metric-pill">Day -- / 29.5</span>
+      </div>
+
+      <div id="countdown-line" class="countdown-line">---</div>
+      <div class="divider"></div>
+      <p id="ritual-cue" class="ritual-cue">---</p>
     </div>
-
-    <div class="moon-stage">
-      <svg id="moon-svg" class="moon-svg" viewBox="0 0 100 100" role="img" aria-label="Moon phase illustration">
-        <defs>
-          <clipPath id="moon-disc-clip">
-            <circle cx="50" cy="50" r="36" />
-          </clipPath>
-          <radialGradient id="moon-lit-grad" cx="38%" cy="35%" r="72%">
-            <stop offset="0%" stop-color="var(--moon-glow)" />
-            <stop offset="70%" stop-color="var(--moon-lit)" />
-            <stop offset="100%" stop-color="var(--moon-lit)" stop-opacity="0.92" />
-          </radialGradient>
-        </defs>
-
-        <!-- Fine celestial halo ring & cardinal 4-point stars -->
-        <circle cx="50" cy="50" r="44" fill="none" stroke="var(--moon-ring)" stroke-width="0.7" stroke-dasharray="1.5 3" />
-        <path d="M50 2 L51.4 5.6 L55 7 L51.4 8.4 L50 12 L48.6 8.4 L45 7 L48.6 5.6 Z" fill="var(--text-accent)" opacity="0.75" />
-        <path d="M12 72 L13 74.4 L15.4 75.4 L13 76.4 L12 78.8 L11 76.4 L8.6 75.4 L11 74.4 Z" fill="var(--text-accent)" opacity="0.55" />
-        <circle cx="86" cy="24" r="1.2" fill="var(--text-accent)" opacity="0.65" />
-        <circle cx="16" cy="26" r="1" fill="var(--text-accent)" opacity="0.45" />
-
-        <!-- Unlit base disc -->
-        <circle cx="50" cy="50" r="36" fill="var(--moon-dark)" stroke="var(--moon-ring)" stroke-width="1" />
-
-        <!-- Illuminated surface clipped to disc -->
-        <g clip-path="url(#moon-disc-clip)">
-          <path id="moon-lit-path" d="" fill="url(#moon-lit-grad)" />
-          <!-- Subtle engraved maria arcs -->
-          <circle cx="42" cy="40" r="9" fill="none" stroke="var(--moon-dark)" stroke-opacity="0.09" stroke-width="0.8" />
-          <circle cx="59" cy="56" r="12" fill="none" stroke="var(--moon-dark)" stroke-opacity="0.08" stroke-width="0.8" />
-        </g>
-
-        <!-- Crisp outer ring -->
-        <circle cx="50" cy="50" r="36" fill="none" stroke="var(--moon-ring)" stroke-width="1" />
-      </svg>
-    </div>
-
-    <h1 id="phase-name" class="phase-title">---</h1>
-
-    <div class="metrics-row">
-      <span id="illum-pill" class="metric-pill">--% Illuminated</span>
-      <span id="age-pill" class="metric-pill">Day -- / 29.5</span>
-    </div>
-
-    <div id="countdown-line" class="countdown-line">---</div>
-    <div class="divider"></div>
-    <p id="ritual-cue" class="ritual-cue">---</p>
   </main>
 
   <script>
     (function () {
       const SYNODIC_MONTH = 29.53058867;
-      // Known astronomical New Moon epoch: Jan 6, 2000 18:14 UTC
       const KNOWN_NEW_MOON_MS = Date.UTC(2000, 0, 6, 18, 14, 0);
 
       const params = new URLSearchParams(window.location.search);
@@ -302,13 +378,12 @@
 
       function computeLunarState(date) {
         const daysSince = (date.getTime() - KNOWN_NEW_MOON_MS) / 86400000;
-        const cycles = daysSince / SYNODIC_MONTH;
-        const phase = ((cycles % 1) + 1) % 1; // 0 = New, 0.5 = Full
+        const phase = (((daysSince / SYNODIC_MONTH) % 1) + 1) % 1;
         const age = phase * SYNODIC_MONTH;
         const illumination = 0.5 * (1 - Math.cos(2 * Math.PI * phase)) * 100;
 
         let name = 'New Moon';
-        let cue = 'Plant quiet intentions in stillness; clear space before new seeds take root.';
+        let cue = 'Plant quiet intentions in stillness; honor rest and name one seed for this cycle.';
         if (phase < 0.03 || phase >= 0.97) {
           name = 'New Moon';
           cue = 'Plant quiet intentions in stillness; honor rest and name one seed for this cycle.';
@@ -337,48 +412,32 @@
 
         const daysToFull = ((0.5 - phase + 1) % 1) * SYNODIC_MONTH;
         const daysToNew = ((1 - phase) % 1) * SYNODIC_MONTH;
-
         return { phase, age, illumination, name, cue, daysToFull, daysToNew };
       }
 
       function buildMoonLitPath(phase) {
-        const cx = 50, cy = 50, r = 36;
-        // Fullness cosine: 1 at New, 0 at Quarter, -1 at Full
+        const cx = 50, cy = 50, r = 35;
         const k = Math.cos(2 * Math.PI * phase);
         const rx = Math.max(0.01, Math.abs(k) * r);
         const top = `${cx} ${cy - r}`;
         const bot = `${cx} ${cy + r}`;
 
-        if (phase < 0.006 || phase > 0.994) {
-          return '';
-        }
+        if (phase < 0.006 || phase > 0.994) return '';
         if (Math.abs(phase - 0.5) < 0.006) {
           return `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx} ${cy + r} A ${r} ${r} 0 1 1 ${cx} ${cy - r} Z`;
         }
-
         if (phase < 0.5) {
-          // Waxing: right side illuminated
-          // Outer right arc goes top -> bottom clockwise (sweep=1)
-          // Terminator goes bottom -> top: if crescent (phase < 0.25), curves right (sweep=0); if gibbous, curves left (sweep=1)
           const termSweep = phase < 0.25 ? 0 : 1;
           return `M ${top} A ${r} ${r} 0 0 1 ${bot} A ${rx.toFixed(2)} ${r} 0 0 ${termSweep} ${top} Z`;
-        } else {
-          // Waning: left side illuminated
-          // Outer left arc goes top -> bottom counter-clockwise (sweep=0)
-          // Terminator goes bottom -> top: if gibbous (phase < 0.75), curves right (sweep=0); if crescent, curves left (sweep=1)
-          const termSweep = phase < 0.75 ? 0 : 1;
-          return `M ${top} A ${r} ${r} 0 0 0 ${bot} A ${rx.toFixed(2)} ${r} 0 0 ${termSweep} ${top} Z`;
         }
+        const termSweep = phase < 0.75 ? 0 : 1;
+        return `M ${top} A ${r} ${r} 0 0 0 ${bot} A ${rx.toFixed(2)} ${r} 0 0 ${termSweep} ${top} Z`;
       }
 
       const lunar = computeLunarState(targetDate);
-      const dateFormatted = targetDate.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric'
+      document.getElementById('today-label').textContent = targetDate.toLocaleDateString('en-US', {
+        month: 'short', day: 'numeric', year: 'numeric'
       });
-
-      document.getElementById('today-label').textContent = dateFormatted;
       document.getElementById('phase-name').textContent = lunar.name;
       document.getElementById('illum-pill').textContent = `${Math.round(lunar.illumination)}% Illuminated`;
       document.getElementById('age-pill').textContent = `Day ${lunar.age.toFixed(1)} / 29.5`;
@@ -388,12 +447,10 @@
       const cdEl = document.getElementById('countdown-line');
       if (lunar.phase < 0.5) {
         const dFull = lunar.daysToFull < 0.6 ? 'Tonight' : `in ${Math.round(lunar.daysToFull)}d`;
-        const dNew = `${Math.round(lunar.daysToNew)}d`;
-        cdEl.innerHTML = `Full Moon <strong>${dFull}</strong> &middot; New Moon in ${dNew}`;
+        cdEl.innerHTML = `Full Moon <strong>${dFull}</strong> &middot; New Moon in ${Math.round(lunar.daysToNew)}d`;
       } else {
         const dNew = lunar.daysToNew < 0.6 ? 'Tonight' : `in ${Math.round(lunar.daysToNew)}d`;
-        const dFull = `${Math.round(lunar.daysToFull)}d`;
-        cdEl.innerHTML = `New Moon <strong>${dNew}</strong> &middot; Full Moon in ${dFull}`;
+        cdEl.innerHTML = `New Moon <strong>${dNew}</strong> &middot; Full Moon in ${Math.round(lunar.daysToFull)}d`;
       }
     })();
   </script>
