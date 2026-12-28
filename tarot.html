@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Daily Tarot Draw — Celestial Ritual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    :root[data-theme="celestial"] {
+      --card-bg: #0E1D2A;
+      --card-bg-elevated: #16293A;
+      --panel-bg: rgba(22, 41, 58, 0.56);
+      --text-primary: #F6F2E9;
+      --text-accent: #E4C385;
+      --text-muted: #8FA6B8;
+      --border-outer: rgba(228, 195, 133, 0.42);
+      --border-inner: rgba(228, 195, 133, 0.16);
+      --pill-bg: rgba(22, 41, 58, 0.92);
+      --pill-border: rgba(228, 195, 133, 0.28);
+      --btn-primary-bg: #E4C385;
+      --btn-primary-text: #0E1D2A;
+      --btn-ghost-bg: rgba(22, 41, 58, 0.8);
+      --btn-ghost-text: #F6F2E9;
+      --btn-ghost-border: rgba(228, 195, 133, 0.34);
+      --badge-rev-bg: rgba(228, 195, 133, 0.16);
+      --badge-rev-text: #E4C385;
+      --art-frame-bg: #F6F2E9;
+      --art-frame-border: rgba(228, 195, 133, 0.55);
+    }
+
+    :root[data-theme="parchment"] {
+      --card-bg: #F6F2E9;
+      --card-bg-elevated: #EFE9DC;
+      --panel-bg: rgba(239, 233, 220, 0.72);
+      --text-primary: #182633;
+      --text-accent: #8E6829;
+      --text-muted: #5A6B78;
+      --border-outer: rgba(197, 158, 89, 0.56);
+      --border-inner: rgba(197, 158, 89, 0.22);
+      --pill-bg: #EFE9DC;
+      --pill-border: rgba(197, 158, 89, 0.42);
+      --btn-primary-bg: #182633;
+      --btn-primary-text: #F6F2E9;
+      --btn-ghost-bg: #F6F2E9;
+      --btn-ghost-text: #182633;
+      --btn-ghost-border: rgba(24, 38, 51, 0.26);
+      --badge-rev-bg: rgba(142, 104, 41, 0.14);
+      --badge-rev-text: #8E6829;
+      --art-frame-bg: #F6F2E9;
+      --art-frame-border: rgba(197, 158, 89, 0.6);
+    }
+
+    :root[data-theme="monochrome"] {
+      --card-bg: #F5F5F5;
+      --card-bg-elevated: #EAEAEA;
+      --panel-bg: rgba(235, 235, 235, 0.75);
+      --text-primary: #222222;
+      --text-accent: #222222;
+      --text-muted: #666666;
+      --border-outer: #DCDCDC;
+      --border-inner: rgba(0, 0, 0, 0.08);
+      --pill-bg: #EAEAEA;
+      --pill-border: #D2D2D2;
+      --btn-primary-bg: #222222;
+      --btn-primary-text: #F5F5F5;
+      --btn-ghost-bg: #F5F5F5;
+      --btn-ghost-text: #222222;
+      --btn-ghost-border: #CFCFCF;
+      --badge-rev-bg: rgba(34, 34, 34, 0.09);
+      --badge-rev-text: #333333;
+      --art-frame-bg: #F6F2E9;
+      --art-frame-border: #D5D5D5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root[data-theme="monochrome"] {
+        --card-bg: #202124;
+        --card-bg-elevated: #2A2B2F;
+        --panel-bg: rgba(42, 43, 47, 0.72);
+        --text-primary: #F2F2F2;
+        --text-accent: #F2F2F2;
+        --text-muted: #A3A3A3;
+        --border-outer: #3E4045;
+        --border-inner: rgba(255, 255, 255, 0.1);
+        --pill-bg: #2B2D31;
+        --pill-border: #44474D;
+        --btn-primary-bg: #F2F2F2;
+        --btn-primary-text: #202124;
+        --btn-ghost-bg: #2A2B2F;
+        --btn-ghost-text: #F2F2F2;
+        --btn-ghost-border: #4B4E54;
+        --badge-rev-bg: rgba(242, 242, 242, 0.12);
+        --badge-rev-text: #EAEAEA;
+        --art-frame-bg: #F6F2E9;
+        --art-frame-border: #484A50;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: transparent !important;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sanctuary-shell {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      background: var(--card-bg);
+      background-image: radial-gradient(circle at 24% 28%, var(--card-bg-elevated) 0%, var(--card-bg) 78%);
+      border: 1px solid var(--border-outer);
+      border-radius: 14px;
+      box-shadow: none !important;
+      padding: 16px 20px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .sanctuary-shell::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid var(--border-inner);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .shell-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-inner);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--text-accent);
+    }
+
+    .context-chip {
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+      text-align: right;
+    }
+
+    /* PRE-DRAW INVITING STATE */
+    .predraw-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 10px 10px;
+      gap: 12px;
+    }
+
+    .predraw-stage.hidden,
+    .revealed-stage.hidden {
+      display: none;
+    }
+
+    .flip-scene {
+      width: 174px;
+      height: 302px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--art-frame-border);
+    }
+
+    .card-face-back {
+      background: #0E1D2A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .flip-scene:hover .card-face-back {
+      border-color: #E4C385;
+    }
+
+    .card-face-front {
+      background: var(--art-frame-bg);
+      transform: rotateY(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-face-front img,
+    .revealed-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .is-reversed-art {
+      transform: rotate(180deg);
+    }
+
+    .predraw-caption {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-primary);
+      max-width: 360px;
+      line-height: 1.45;
+    }
+
+    /* REVEALED TWO-COLUMN STAGE */
+    .revealed-stage {
+      display: grid;
+      grid-template-columns: 186px 1fr;
+      gap: 20px;
+      align-items: start;
+      animation: fadeSlideIn 0.42s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .art-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .revealed-art-scene {
+      width: 186px;
+      height: 322px;
+      perspective: 1100px;
+    }
+
+    .revealed-art {
+      width: 100%;
+      height: 100%;
+      background: var(--art-frame-bg);
+      border: 1px solid var(--art-frame-border);
+      border-radius: 9px;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .revealed-art.flipping {
+      transform: rotateY(180deg);
+      opacity: 0.4;
+    }
+
+    .card-meta-sub {
+      font-size: 9.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .editorial-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 25px;
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--text-accent);
+    }
+
+    .orient-badge {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--pill-border);
+      background: var(--pill-bg);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .orient-badge.reversed {
+      background: var(--badge-rev-bg);
+      color: var(--badge-rev-text);
+      border-color: var(--border-outer);
+    }
+
+    .keywords-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .kw-pill {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+
+    .message-quote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      background: var(--panel-bg);
+      border-left: 2px solid var(--text-accent);
+      border-radius: 0 8px 8px 0;
+      padding: 9px 12px;
+    }
+
+    .cue-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .cue-box {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-inner);
+      border-radius: 8px;
+      padding: 8px 11px;
+    }
+
+    .cue-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      color: var(--text-accent);
+      margin-bottom: 3px;
+    }
+
+    .cue-text {
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: var(--text-primary);
+    }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.18s ease, transform 0.15s ease, background-color 0.18s ease;
+      box-shadow: none !important;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: 1px solid transparent;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-ghost {
+      background: var(--btn-ghost-bg);
+      color: var(--btn-ghost-text);
+      border: 1px solid var(--btn-ghost-border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--text-accent);
+    }
+
+    .status-note {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .error-box {
+      padding: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .sanctuary-shell {
+        max-width: 420px;
+        padding: 14px 14px 15px;
+      }
+      .shell-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        margin-bottom: 12px;
+      }
+      .context-chip {
+        text-align: left;
+      }
+      .revealed-stage {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .art-column {
+        width: 100%;
+      }
+      .revealed-art-scene {
+        width: 156px;
+        height: 270px;
+      }
+      .card-title {
+        font-size: 22px;
+      }
+      .actions-row {
+        justify-content: stretch;
+      }
+      .actions-row .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+      .status-note {
+        width: 100%;
+        text-align: center;
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sanctuary-shell" aria-label="Interactive Daily Tarot Card Drawer">
+    <header class="shell-header">
+      <div class="eyebrow">Daily Tarot Sanctuary</div>
+      <div id="context-chip" class="context-chip">---</div>
+    </header>
+
+    <!-- Pre-Draw Card Back View -->
+    <section id="predraw-stage" class="predraw-stage">
+      <div id="flip-scene" class="flip-scene" role="button" tabindex="0" aria-label="Draw today's tarot card">
+        <div id="flip-card" class="flip-card">
+          <div class="card-face card-face-back">
+            <!-- Vintage Celestial Etching Card Back SVG -->
+            <svg viewBox="0 0 240 416" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="back-glow" cx="50%" cy="50%" r="58%">
+                  <stop offset="0%" stop-color="#1A3247" />
+                  <stop offset="100%" stop-color="#0E1D2A" />
+                </radialGradient>
+              </defs>
+              <rect width="240" height="416" fill="url(#back-glow)" />
+
+              <!-- Engraved Dusty Blue Celestial Clouds -->
+              <g fill="#355367" opacity="0.48">
+                <path d="M12 66 Q32 48 56 58 Q74 44 96 58 Q68 74 12 72 Z" />
+                <path d="M228 66 Q208 48 184 58 Q166 44 144 58 Q172 74 228 72 Z" />
+                <path d="M12 350 Q32 368 56 358 Q74 372 96 358 Q68 342 12 344 Z" />
+                <path d="M228 350 Q208 368 184 358 Q166 372 144 358 Q172 342 228 344 Z" />
+              </g>
+
+              <!-- Double Antique Gold Frame -->
+              <rect x="10" y="10" width="220" height="396" rx="7" fill="none" stroke="#E4C385" stroke-width="1.2" opacity="0.9" />
+              <rect x="16" y="16" width="208" height="384" rx="4" fill="none" stroke="#C59E59" stroke-width="0.7" opacity="0.65" />
+              <rect x="22" y="22" width="196" height="372" rx="2" fill="none" stroke="#E4C385" stroke-width="0.5" stroke-dasharray="2 3" opacity="0.45" />
+
+              <!-- Corner 4-Point Stars -->
+              <g fill="#E4C385" opacity="0.88">
+                <path d="M30 28 L31.6 32.4 L36 34 L31.6 35.6 L30 40 L28.4 35.6 L24 34 L28.4 32.4 Z" />
+                <path d="M210 28 L211.6 32.4 L216 34 L211.6 35.6 L210 40 L208.4 35.6 L204 34 L208.4 32.4 Z" />
+                <path d="M30 376 L31.6 380.4 L36 382 L31.6 383.6 L30 388 L28.4 383.6 L24 382 L28.4 380.4 Z" />
+                <path d="M210 376 L211.6 380.4 L216 382 L211.6 383.6 L210 388 L208.4 383.6 L204 382 L208.4 380.4 Z" />
+              </g>
+
+              <!-- Top & Bottom Crescent Moons -->
+              <g stroke="#E4C385" fill="none" stroke-width="1" opacity="0.88">
+                <path d="M120 44 A15 15 0 1 0 120 74 A11 15 0 1 1 120 44 Z" fill="#E4C385" fill-opacity="0.16" />
+                <path d="M120 372 A15 15 0 1 0 120 342 A11 15 0 1 1 120 372 Z" fill="#E4C385" fill-opacity="0.16" />
+                <line x1="56" y1="86" x2="184" y2="86" stroke-width="0.6" opacity="0.45" />
+                <line x1="56" y1="330" x2="184" y2="330" stroke-width="0.6" opacity="0.45" />
+              </g>
+
+              <!-- Center Sunburst & Sacred Astrolabe -->
+              <g transform="translate(120 208)">
+                <!-- Outer 16 Alternating Sun Rays -->
+                <g stroke="#E4C385" stroke-linecap="round">
+                  <line x1="0" y1="-84" x2="0" y2="-46" stroke-width="1.1" opacity="0.85" />
+                  <line x1="0" y1="46" x2="0" y2="84" stroke-width="1.1" opacity="0.85" />
+                  <line x1="-84" y1="0" x2="-46" y2="0" stroke-width="1.1" opacity="0.85" />
+                  <line x1="46" y1="0" x2="84" y2="0" stroke-width="1.1" opacity="0.85" />
+
+                  <line x1="-58" y1="-58" x2="-33" y2="-33" stroke-width="0.9" opacity="0.7" />
+                  <line x1="58" y1="-58" x2="33" y2="-33" stroke-width="0.9" opacity="0.7" />
+                  <line x1="-58" y1="58" x2="-33" y2="33" stroke-width="0.9" opacity="0.7" />
+                  <line x1="58" y1="58" x2="33" y2="33" stroke-width="0.9" opacity="0.7" />
+
+                  <line x1="-26" y1="-64" x2="-17" y2="-43" stroke-width="0.6" opacity="0.5" />
+                  <line x1="26" y1="-64" x2="17" y2="-43" stroke-width="0.6" opacity="0.5" />
+                  <line x1="-26" y1="64" x2="-17" y2="43" stroke-width="0.6" opacity="0.5" />
+                  <line x1="26" y1="64" x2="17" y2="43" stroke-width="0.6" opacity="0.5" />
+
+                  <line x1="-64" y1="-26" x2="-43" y2="-17" stroke-width="0.6" opacity="0.5" />
+                  <line x1="64" y1="-26" x2="43" y2="-17" stroke-width="0.6" opacity="0.5" />
+                  <line x1="-64" y1="26" x2="-43" y2="17" stroke-width="0.6" opacity="0.5" />
+                  <line x1="64" y1="26" x2="43" y2="17" stroke-width="0.6" opacity="0.5" />
+                </g>
+
+                <!-- Diamond Lattice & Rings -->
+                <polygon points="0,-54 54,0 0,54 -54,0" fill="none" stroke="#E4C385" stroke-width="0.8" opacity="0.62" />
+                <circle cx="0" cy="0" r="38" fill="#0E1D2A" stroke="#E4C385" stroke-width="1.1" />
+                <circle cx="0" cy="0" r="31" fill="none" stroke="#C59E59" stroke-width="0.6" stroke-dasharray="2 2.5" />
+
+                <!-- Inner Crescent & Star -->
+                <path d="M-4 -16 A16 16 0 1 0 -4 16 A12 16 0 1 1 -4 -16 Z" fill="#E4C385" opacity="0.92" />
+                <path d="M10 -8 L12 -2 L18 0 L12 2 L10 8 L8 2 L2 0 L8 -2 Z" fill="#F6F2E9" />
+              </g>
+
+              <!-- Constellation Star Field -->
+              <g fill="#E4C385" opacity="0.7">
+                <circle cx="56" cy="116" r="1.3" />
+                <circle cx="184" cy="116" r="1.3" />
+                <circle cx="48" cy="162" r="1" />
+                <circle cx="192" cy="162" r="1" />
+                <circle cx="48" cy="254" r="1" />
+                <circle cx="192" cy="254" r="1" />
+                <circle cx="56" cy="300" r="1.3" />
+                <circle cx="184" cy="300" r="1.3" />
+              </g>
+            </svg>
+          </div>
+          <div class="card-face card-face-front">
+            <img id="flip-front-img" src="" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <p id="predraw-caption" class="predraw-caption">
+        Take one slow breath, hold an honest question in mind, and draw today's reflection.
+      </p>
+
+      <button id="draw-btn" type="button" class="btn btn-primary">
+        Draw Today's Card
+      </button>
+    </section>
+
+    <!-- Revealed Reading View -->
+    <section id="revealed-stage" class="revealed-stage hidden" aria-live="polite">
+      <div class="art-column">
+        <div class="revealed-art-scene">
+          <div id="revealed-art" class="revealed-art">
+            <img id="card-img" src="" alt="" />
+          </div>
+        </div>
+        <div id="card-meta-sub" class="card-meta-sub">---</div>
+      </div>
+
+      <div class="editorial-column">
+        <div class="title-row">
+          <h1 id="card-title" class="card-title">---</h1>
+          <span id="orient-badge" class="orient-badge">Upright</span>
+        </div>
+
+        <div id="keywords-row" class="keywords-row"></div>
+
+        <blockquote id="message-quote" class="message-quote">---</blockquote>
+
+        <div class="cue-grid">
+          <div class="cue-box">
+            <div class="cue-label">Today's Ritual</div>
+            <p id="advice-text" class="cue-text">---</p>
+          </div>
+          <div class="cue-box">
+            <div class="cue-label">Journal Prompt</div>
+            <p id="prompt-text" class="cue-text">---</p>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button id="copy-btn" type="button" class="btn btn-primary">Copy for Journal</button>
+          <button id="redraw-btn" type="button" class="btn btn-ghost">Pull Clarifier / Redraw</button>
+          <span id="status-note" class="status-note"></span>
+        </div>
+      </div>
+    </section>
+
+    <div id="error-box" class="error-box" style="display:none;">
+      Unable to load the 78-card deck right now. Please refresh.
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const rawTheme = (params.get('theme') || 'celestial').trim().toLowerCase();
+      const theme = ['celestial', 'parchment', 'monochrome'].includes(rawTheme) ? rawTheme : 'celestial';
+      document.documentElement.dataset.theme = theme;
+
+      const allowReversed = (params.get('reversed') || 'true').trim().toLowerCase() !== 'false';
+      const deckMode = (params.get('deck') || 'all').trim().toLowerCase() === 'major' ? 'major' : 'all';
+      const lockMode = (params.get('lock') || 'daily').trim().toLowerCase() === 'free' ? 'free' : 'daily';
+
+      const previewCardParam = params.get('preview_card');
+      const previewOrientParam = (params.get('preview_orient') || '').trim().toLowerCase();
+
+      const SYNODIC_MONTH = 29.53058867;
+      const KNOWN_NEW_MOON_MS = Date.UTC(2000, 0, 6, 18, 14, 0);
+
+      function getTodayKey(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function getLunarContext(date) {
+        const daysSince = (date.getTime() - KNOWN_NEW_MOON_MS) / 86400000;
+        const phase = (((daysSince / SYNODIC_MONTH) % 1) + 1) % 1;
+        const illum = Math.round(0.5 * (1 - Math.cos(2 * Math.PI * phase)) * 100);
+        let name = 'New Moon';
+        if (phase < 0.03 || phase >= 0.97) name = 'New Moon';
+        else if (phase < 0.22) name = 'Waxing Crescent';
+        else if (phase < 0.28) name = 'First Quarter';
+        else if (phase < 0.47) name = 'Waxing Gibbous';
+        else if (phase < 0.53) name = 'Full Moon';
+        else if (phase < 0.72) name = 'Waning Gibbous';
+        else if (phase < 0.78) name = 'Last Quarter';
+        else name = 'Waning Crescent';
+        return { name, illum };
+      }
+
+      function getDayPartGreeting(date) {
+        const h = date.getHours();
+        if (h < 12) return 'Morning Reflection';
+        if (h < 17) return 'Afternoon Pause';
+        return 'Evening Unwind';
+      }
+
+      const now = new Date();
+      const todayKey = getTodayKey(now);
+      const lunar = getLunarContext(now);
+      const dayPart = getDayPartGreeting(now);
+      const niceDate = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      document.getElementById('context-chip').textContent = `${dayPart} · ${lunar.name} (${lunar.illum}%)`;
+
+      const DAILY_STORAGE_KEY = `sr_tarot_daily_v1_${deckMode}_${allowReversed}_${todayKey}`;
+      const VARIANT_HISTORY_KEY = 'sr_tarot_variant_history_v1';
+
+      let deckCards = [];
+      let currentReading = null;
+      let isClarifier = false;
+
+      function readVariantHistory() {
+        try {
+          return JSON.parse(localStorage.getItem(VARIANT_HISTORY_KEY) || '{}');
+        } catch {
+          return {};
+        }
+      }
+
+      function writeVariantHistory(hist) {
+        try {
+          localStorage.setItem(VARIANT_HISTORY_KEY, JSON.stringify(hist));
+        } catch {
+          // ignore storage quota errors inside sandboxed iframes
+        }
+      }
+
+      function pickNonRepeatingIndex(length, lastIdx) {
+        if (length <= 1) return 0;
+        const candidates = [];
+        for (let i = 0; i < length; i++) {
+          if (i !== lastIdx) candidates.push(i);
+        }
+        return candidates[Math.floor(Math.random() * candidates.length)];
+      }
+
+      function buildReading(pool, forcedCardId = null, forcedOrient = null) {
+        let card;
+        if (forcedCardId !== null) {
+          card = pool.find(c => c.id === forcedCardId) || pool[0];
+        } else {
+          const avoidId = currentReading ? currentReading.cardId : null;
+          const filtered = pool.length > 1 && avoidId !== null ? pool.filter(c => c.id !== avoidId) : pool;
+          card = filtered[Math.floor(Math.random() * filtered.length)];
+        }
+
+        let orientation = 'upright';
+        if (forcedOrient === 'upright' || forcedOrient === 'reversed') {
+          orientation = allowReversed || forcedOrient === 'upright' ? forcedOrient : 'upright';
+        } else if (allowReversed) {
+          orientation = Math.random() < 0.70 ? 'upright' : 'reversed';
+        }
+
+        const stateData = card[orientation];
+        const histKey = `${card.id}_${orientation}`;
+        const hist = readVariantHistory();
+        const prev = hist[histKey] || {};
+
+        const msgIdx = pickNonRepeatingIndex(stateData.messages.length, prev.m);
+        const advIdx = pickNonRepeatingIndex(stateData.advices.length, prev.a);
+        const prmIdx = pickNonRepeatingIndex(stateData.prompts.length, prev.p);
+
+        hist[histKey] = { m: msgIdx, a: advIdx, p: prmIdx };
+        writeVariantHistory(hist);
+
+        return {
+          cardId: card.id,
+          orientation,
+          msgIdx,
+          advIdx,
+          prmIdx,
+          dateKey: todayKey
+        };
+      }
+
+      function renderReading(reading, animateSwitch = false) {
+        const card = deckCards.find(c => c.id === reading.cardId);
+        if (!card) return;
+        currentReading = reading;
+
+        const state = card[reading.orientation];
+        const isRev = reading.orientation === 'reversed';
+        const artWrap = document.getElementById('revealed-art');
+        const imgEl = document.getElementById('card-img');
+
+        function applyContent() {
+          imgEl.src = card.image;
+          imgEl.alt = `${card.name} (${isRev ? 'Reversed' : 'Upright'})`;
+          imgEl.classList.toggle('is-reversed-art', isRev);
+
+          const displayTitle = card.arcana === 'Major Arcana'
+            ? `${card.numeral} · ${card.name}`
+            : card.name;
+          document.getElementById('card-title').textContent = displayTitle;
+
+          const badge = document.getElementById('orient-badge');
+          badge.textContent = isRev ? 'Reversed' : 'Upright';
+          badge.classList.toggle('reversed', isRev);
+
+          document.getElementById('card-meta-sub').textContent =
+            `${card.arcana} · ${card.element} · ${card.astrology}`;
+
+          const kwRow = document.getElementById('keywords-row');
+          kwRow.innerHTML = '';
+          state.keywords.forEach(kw => {
+            const span = document.createElement('span');
+            span.className = 'kw-pill';
+            span.textContent = kw;
+            kwRow.appendChild(span);
+          });
+
+          const msg = state.messages[reading.msgIdx % state.messages.length];
+          const adv = state.advices[reading.advIdx % state.advices.length];
+          const prm = state.prompts[reading.prmIdx % state.prompts.length];
+
+          document.getElementById('message-quote').textContent = msg;
+          document.getElementById('advice-text').textContent = adv;
+          document.getElementById('prompt-text').textContent = prm;
+
+          const noteEl = document.getElementById('status-note');
+          if (isClarifier) {
+            noteEl.textContent = `Clarifier · ${niceDate}`;
+          } else {
+            noteEl.textContent = lockMode === 'daily' ? `Today's Pull · ${niceDate}` : niceDate;
+          }
+        }
+
+        if (animateSwitch) {
+          artWrap.classList.add('flipping');
+          setTimeout(() => {
+            applyContent();
+            artWrap.classList.remove('flipping');
+          }, 220);
+        } else {
+          applyContent();
+        }
+      }
+
+      function showRevealedStage() {
+        document.getElementById('predraw-stage').classList.add('hidden');
+        document.getElementById('revealed-stage').classList.remove('hidden');
+      }
+
+      function saveDailyReading(reading) {
+        if (lockMode !== 'daily') return;
+        try {
+          localStorage.setItem(DAILY_STORAGE_KEY, JSON.stringify(reading));
+        } catch {
+          // ignore
+        }
+      }
+
+      function loadDailyReading() {
+        if (lockMode !== 'daily') return null;
+        try {
+          const raw = localStorage.getItem(DAILY_STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.dateKey === todayKey && typeof parsed.cardId === 'number') {
+            return parsed;
+          }
+          return null;
+        } catch {
+          return null;
+        }
+      }
+
+      function copyText(text, btn, defaultLabel) {
+        function confirmCopied() {
+          btn.textContent = 'Copied for Journal ✓';
+          setTimeout(() => {
+            btn.textContent = defaultLabel;
+          }, 2000);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(confirmCopied).catch(() => fallbackCopy(text, confirmCopied));
+        } else {
+          fallbackCopy(text, confirmCopied);
+        }
+      }
+
+      function fallbackCopy(text, done) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch {
+          // ignore
+        }
+        document.body.removeChild(ta);
+        done();
+      }
+
+      function triggerInitialDraw() {
+        const pool = deckMode === 'major'
+          ? deckCards.filter(c => c.arcana === 'Major Arcana')
+          : deckCards;
+
+        const reading = buildReading(pool);
+        saveDailyReading(reading);
+
+        const card = deckCards.find(c => c.id === reading.cardId);
+        const frontImg = document.getElementById('flip-front-img');
+        frontImg.src = card.image;
+        frontImg.alt = card.name;
+        frontImg.classList.toggle('is-reversed-art', reading.orientation === 'reversed');
+
+        const flipCard = document.getElementById('flip-card');
+        flipCard.classList.add('is-flipped');
+
+        setTimeout(() => {
+          renderReading(reading, false);
+          showRevealedStage();
+        }, 700);
+      }
+
+      fetch('assets/tarot-deck.json')
+        .then(res => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(data => {
+          deckCards = data.cards || [];
+          const pool = deckMode === 'major'
+            ? deckCards.filter(c => c.arcana === 'Major Arcana')
+            : deckCards;
+
+          if (previewCardParam !== null && /^\d+$/.test(previewCardParam.trim())) {
+            const fid = Math.max(0, Math.min(77, parseInt(previewCardParam.trim(), 10)));
+            const forient = (previewOrientParam === 'upright' || previewOrientParam === 'reversed')
+              ? previewOrientParam
+              : 'upright';
+            const r = buildReading(deckCards, fid, forient);
+            renderReading(r, false);
+            showRevealedStage();
+            return;
+          }
+
+          const existing = loadDailyReading();
+          if (existing) {
+            renderReading(existing, false);
+            showRevealedStage();
+          }
+
+          const drawBtn = document.getElementById('draw-btn');
+          const flipScene = document.getElementById('flip-scene');
+          let drawing = false;
+
+          function handleDraw() {
+            if (drawing) return;
+            drawing = true;
+            triggerInitialDraw();
+          }
+
+          drawBtn.addEventListener('click', handleDraw);
+          flipScene.addEventListener('click', handleDraw);
+          flipScene.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleDraw();
+            }
+          });
+
+          document.getElementById('redraw-btn').addEventListener('click', () => {
+            isClarifier = true;
+            const next = buildReading(pool);
+            renderReading(next, true);
+          });
+
+          const copyBtn = document.getElementById('copy-btn');
+          copyBtn.addEventListener('click', () => {
+            if (!currentReading) return;
+            const card = deckCards.find(c => c.id === currentReading.cardId);
+            const state = card[currentReading.orientation];
+            const orientLabel = currentReading.orientation === 'reversed' ? 'Reversed' : 'Upright';
+            const heading = card.arcana === 'Major Arcana' ? `${card.numeral} · ${card.name}` : card.name;
+            const msg = state.messages[currentReading.msgIdx % state.messages.length];
+            const adv = state.advices[currentReading.advIdx % state.advices.length];
+            const prm = state.prompts[currentReading.prmIdx % state.prompts.length];
+
+            const md = [
+              `### ${heading} (${orientLabel}) — ${niceDate}`,
+              `*Context:* ${dayPart} · ${lunar.name} (${lunar.illum}%)`,
+              `*Keywords:* ${state.keywords.join(' · ')}`,
+              `> ${msg}`,
+              `- **Today's Ritual:** ${adv}`,
+              `- **Journal Prompt:** ${prm}`
+            ].join('\n');
+
+            copyText(md, copyBtn, 'Copy for Journal');
+          });
+        })
+        .catch(() => {
+          document.getElementById('predraw-stage').classList.add('hidden');
+          document.getElementById('error-box').style.display = 'block';
+        });
+    })();
+  </script>
+</body>
+</html>
